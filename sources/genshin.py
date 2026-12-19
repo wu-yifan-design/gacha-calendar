@@ -97,30 +97,37 @@ def _event(info, title, kind, start, end, summary, image, after=False):
     return item
 
 
+def _note_window(detail):
+    lines = _plain(detail.get("sContent"))
+    for index, line in enumerate(lines):
+        if line == "〓更新时间〓" and index + 1 < len(lines):
+            text = lines[index + 1]
+            match, hours = _UPDATE.search(text), _HOURS.search(text)
+            if match and hours:
+                return _when(match.group(1), match.group(2)) + timedelta(hours=int(hours.group(1)))
+            return None
+    return None
+
+
 def _version_windows(get_json):
-    """每个版本用维护开始时间加上公告写明的预计时长，作为“版本更新后”的开启时刻。"""
-    listing = get_json(_LIST.format(channel=721, page=1))
-    if listing.get("retcode") not in (0, None):
-        raise ValueError("原神版本说明列表返回异常")
+    """每个版本用维护开始时间加上公告写明的预计时长。读不出的旧说明先跳过。"""
     windows = {}
-    for note in listing.get("data", {}).get("list") or []:
-        title = note.get("sTitle") or ""
-        version = re.search(r"(\d+\.\d+)版本", title)
-        if "版本更新说明" not in title or not version:
-            continue
-        detail = get_json(_DETAIL.format(info=note["iInfoId"])).get("data") or {}
-        lines = _plain(detail.get("sContent"))
-        found = None
-        for index, line in enumerate(lines):
-            if line == "〓更新时间〓" and index + 1 < len(lines):
-                text = lines[index + 1]
-                match, hours = _UPDATE.search(text), _HOURS.search(text)
-                if match and hours:
-                    found = _when(match.group(1), match.group(2)) + timedelta(hours=int(hours.group(1)))
-                break
-        if found is None:
-            raise ValueError(f"原神 {version.group(1)} 版本说明没有可核对的维护结束时间")
-        windows[version.group(1)] = found
+    for page in (1, 2, 3):
+        listing = get_json(_LIST.format(channel=721, page=page))
+        if listing.get("retcode") not in (0, None):
+            raise ValueError("原神版本说明列表返回异常")
+        rows = listing.get("data", {}).get("list") or []
+        if not rows:
+            break
+        for note in rows:
+            title = note.get("sTitle") or ""
+            version = re.search(r"(\d+\.\d+)版本", title)
+            if "版本更新说明" not in title or not version or version.group(1) in windows:
+                continue
+            detail = get_json(_DETAIL.format(info=note["iInfoId"])).get("data") or {}
+            found = _note_window(detail)
+            if found is not None:
+                windows[version.group(1)] = found
     return windows
 
 
