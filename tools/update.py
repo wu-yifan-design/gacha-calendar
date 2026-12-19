@@ -59,10 +59,12 @@ def main():
             status[game] = {"ok": False, "error": str(exc), "kept": len(kept[game])}
             events.extend(kept[game])
             print(f"[WARN] {game}: {exc}", file=sys.stderr)
+    events = sorted(events, key=lambda item: (item["start"], item["id"]))
+    unchanged = previous.get("events") == events and previous.get("status") == status
     payload = {
-        "updated": datetime.now(timezone(timedelta(hours=8))).isoformat(timespec="seconds"),
+        "updated": previous.get("updated") if unchanged and previous.get("updated") else datetime.now(timezone(timedelta(hours=8))).isoformat(timespec="seconds"),
         "status": status,
-        "events": sorted(events, key=lambda item: (item["start"], item["id"])),
+        "events": events,
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
     tmp = OUT.with_suffix(".json.tmp")

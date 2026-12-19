@@ -4,6 +4,8 @@ on:
   schedule:
     - cron: '0 2 * * *'   # 每天 UTC 2:00 (北京时间 10:00)
   workflow_dispatch:
+  push:
+    branches: [main]
 
 permissions:
   contents: write

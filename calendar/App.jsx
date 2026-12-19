@@ -7,9 +7,10 @@ import {games,themes,colors,skin} from './themes.mjs'
 import {calc,at,md,full,weekday,date,pad,monthGrid,byStart,byEnd,normalize,featured} from './schedule.mjs'
 import replayEvents from './replay.json'
 import snapshot from './events.json'
-import {art,thumbs} from 'calendar-art'
+import {art,thumbs,accents} from 'calendar-art'
 const C=createContext({}), use=()=>useContext(C)
 const storage='tideform:calendar:1'
+const framed=(src,fallback)=>src?.startsWith('art/')?'50% 50%':fallback
 const titleOf=e=>e.name===e.title||!e.type&&e.tag!=='武器唤取'?e.name:e.title
 const modes=[['静态',Moon],['潮光',Waves],['极光',Sparkles]]
 const icons=[['今日',Orbit],['日历',CalendarDays],['追踪',Bookmark],['外观',SwatchBook]]
@@ -39,17 +40,17 @@ function EffectTabs(){
 }
 function initial(){try{return JSON.parse(localStorage.getItem(storage))||{}}catch{return {}}}
 function Countdown({e}){
- const {now}=use()
+ const {now,replay}=use()
  const [begin]=useState(Date.now)
  const [base]=useState(now)
  const [elapsed,set]=useState(0)
- useEffect(()=>{const i=setInterval(()=>set(Date.now()-begin),1000);return()=>clearInterval(i)},[begin])
- const future=e.start>now,n=Math.max(0,Math.floor(((future?e.start:e.end)-base-elapsed)/1000))
+ useEffect(()=>{if(replay)return;const i=setInterval(()=>set(Date.now()-begin),1000);return()=>clearInterval(i)},[begin,replay])
+ const future=e.start>now,n=Math.max(0,Math.floor(((future?e.start:e.end)-(replay?now:base)-(replay?0:elapsed))/1000))
  return <span className="counter"><Clock3 size={14}/> {future?'距开启':'距结束'} <strong>{Math.floor(n/86400)}</strong>天 <strong>{pad(Math.floor(n/3600)%24)} : {pad(Math.floor(n/60)%60)} : {pad(n%60)}</strong></span>
 }
 function Portrait({g}){
  const a=games[g]
- return <span className="avatar">{a?<img src={thumbs[a.pic]||art[a.pic]} style={{objectPosition:a.pos}} alt=""/>:<LayoutGrid size={22}/>}</span>
+ return <span className="avatar">{a?<img src={thumbs[a.pic]||art[a.pic]} style={{objectPosition:framed(thumbs[a.pic]||art[a.pic],a.pos)}} alt=""/>:<LayoutGrid size={22}/>}</span>
 }
 function Rail(){
  const {game,ids,select,popup,catalog}=use()
@@ -83,11 +84,11 @@ function Hero(){
  if(game<0)return <div className="overview"><div className="row"><h1>全部游戏</h1><span>{events.filter(ongoing).length} 项进行中</span></div><div className="panels">{shown.map(g=>{
  const a=games[g],list=events.filter(e=>e.g===g&&ongoing(e)).sort(byEnd)
  return <button key={g} style={colors(g)} onClick={()=>select(g)} aria-label={'进入'+a.name}>
- <img alt="" src={art[a.pic]} style={{objectPosition:a.focus}}/><div><b>{a.short}</b><span>{list.length?md(calc(list[0].end))+' 最早截止':'暂无进行中活动'}</span></div><ArrowUpRight size={17}/></button>
+ <img alt="" src={art[a.pic]} style={{objectPosition:framed(art[a.pic],a.focus)}}/><div><b>{a.short}</b><span>{list.length?md(calc(list[0].end))+' 最早截止':'暂无进行中活动'}</span></div><ArrowUpRight size={17}/></button>
  })}</div></div>
  const a=games[game],e=featured(events,now,replay?a.pic:null),Sig=a.symbol
  return <div className={'rim frame-'+a.frame} onTouchStart={ev=>touch.current=ev.touches.length===1?ev.touches[0]:null} onTouchEnd={swipe}><div className={'hero skin-'+a.frame+(replay?'':' official')}>
- <div className="painting"><img alt={e?.name||a.name} src={replay?(e?.hero||art[e?.pic||a.pic]):art[a.pic]} style={{objectPosition:e?.focal||a.focus}}/></div>
+ <div className="painting"><img alt={e?.name||a.name} src={replay?(e?.hero||art[e?.pic||a.pic]):art[a.pic]} style={{objectPosition:framed(replay?(e?.hero||art[e?.pic||a.pic]):art[a.pic], replay?(e?.focal||a.focus):a.focus)}}/></div>
  <div className="vignette"/><svg className="orbital" aria-hidden="true" viewBox="0 0 310 360" fill="none" stroke="currentColor">
  {a.texture==='petals'?<g transform="translate(24 191)">{[0,30,60,90,120,150].map(a=><ellipse key={a} rx="177" ry="67" transform={`rotate(${a})`}/>)}</g>:<g transform="translate(24 190) rotate(-42)"><circle r="149"/><circle r="158" strokeDasharray="1 6" strokeWidth="5"/><circle r="109" strokeDasharray="290 60"/><ellipse rx="230" ry="53"/><circle cx="149" r="5" fill="currentColor"/></g>}
  </svg><div className="register"><Sig size={20}/> {a.name}<i/>{replay?a.version:'国服'}</div>
@@ -103,7 +104,7 @@ function Mini({e,day,alarm}){
  const {open,rem,game}=use()
  const ending=day===calc(e.end),start=day===calc(e.start),t=start?e.start:e.end
  return <button className="entry" onClick={()=>open(e)}>
- <img src={e.thumb||thumbs[e.pic]||art[e.pic]} alt="" style={{objectPosition:e.focal}}/>
+ <img src={e.thumb||thumbs[e.pic]||art[e.pic]} alt="" style={{objectPosition:framed(e.thumb||thumbs[e.pic]||art[e.pic],e.focal)}}/>
  <span className="meta"><b>{titleOf(e)}</b><span><i className={'pip p'+e.type}/>{game<0?games[e.g].short+' · ':''}{e.tag}{e.id in rem&&<Bell size={12} fill="currentColor"/>}</span></span>
  <span className="time">{alarm?terms[rem[e.id]]:start&&e.update?'更新后':ending||start?date(t).slice(-5):md(calc(t))}<span>{alarm?'结束前':start?'开启':ending?'结束':'截止'}</span></span><Arrow size={15}/></button>
 }
@@ -136,7 +137,7 @@ function Feed({only=false}){
  const future=e.start>now,ended=e.end<=now,on=e.id in rem,d=future?e.start:e.end,days=Math.floor((d-now)/86400000)
  return <div className="tile" key={e.id} style={game<0?colors(e.g):{}}>
  <button className="activity" onClick={()=>open(e)}>
- <div className="thumb"><img alt="" src={e.thumb||thumbs[e.pic]||art[e.pic]} style={{objectPosition:e.focal}}/></div>
+ <div className="thumb"><img alt="" src={e.thumb||thumbs[e.pic]||art[e.pic]} style={{objectPosition:framed(e.thumb||thumbs[e.pic]||art[e.pic],e.focal)}}/></div>
  <div className="label"><span><i className={'pip p'+e.type}/>{game<0?games[e.g].short+' · ':''}{e.tag}</span><b>{titleOf(e)}</b></div>
  <div className={'due '+(!ended&&!future&&days<7?'soon':'')}><b>{ended?'已结束':future?md(calc(d))+' 开启':days>0?`剩 ${days} 天`:'不足 1 天'}</b><span>{future&&e.update?'版本更新后':date(d)}</span></div>
  </button>
@@ -148,7 +149,7 @@ function Feed({only=false}){
 function Details({e,close}){
  const {rem,toggleAlarm,setRem,now}=use(),[lead,setLead]=useState(rem[e.id]??2),on=e.id in rem
  return <div className="detail"><div className="poster">
- <img src={e.hero||art[e.cover||e.pic]} alt="" style={{objectPosition:e.cover?'44% 38%':e.focal}}/>
+ <img src={e.hero||art[e.cover||e.pic]} alt="" style={{objectPosition:e.hero?framed(e.hero,e.focal):(e.cover?'44% 38%':framed(art[e.cover||e.pic],e.focal))}}/>
  <div className="row"><Icon label="关闭" autoFocus go={close}><X size={18}/></Icon><Fav e={e}/></div>
  <div className="name"><span>{games[e.g].name}　/　{e.tag}</span><h2>{e.name}</h2></div></div>
  <div className="inside"><div className="row"><h3>{e.name===e.title?'活动说明':e.title}</h3><a href={e.url} target="_blank" rel="noreferrer">查看公告 <ArrowUpRight size={14}/></a></div>
@@ -180,22 +181,29 @@ function Sheet({panel,close}){
  </section>}</div>}</dialog>
 }
 function App(){
- const [replay,setReplay]=useState(location.hash==='#replay')
+ const [replay,setReplayState]=useState(location.hash==='#replay')
+ const setReplay=next=>{setReplayState(next);const hash=next?'#replay':'';if(location.hash!==hash)history.replaceState(null,'',location.pathname+location.search+hash)}
+ useEffect(()=>{const sync=()=>setReplayState(location.hash==='#replay');addEventListener('hashchange',sync);return()=>removeEventListener('hashchange',sync)},[])
  const [clock,tick]=useState(Date.now)
  useEffect(()=>{const t=setInterval(()=>tick(Date.now()),15000);return()=>clearInterval(t)},[])
  const now=replay?Date.parse('2025-09-17T10:08:00+08:00'):clock
  const today=calc(now)
  const catalog=replay?[0,1,2,3]:[0,1]
- const [pref]=useState(initial),[game,setGame]=useState(pref.game??0),[ids,setIds]=useState((pref.ids||[0,1,2,3]).filter(id=>[0,1,2,3].includes(id))),[mode,choose]=useState(matchMedia('(prefers-reduced-motion:reduce)').matches?0:pref.mode??1),[strength,setStrength]=useState(pref.strength??55),[speed,setSpeed]=useState(pref.speed??30),[custom,setCustom]=useState(pref.custom??-1),[saved,save]=useState(pref.saved||[]),[rem,setRem]=useState(pref.rem||{}),[day,pick]=useState(today),[filters,setFilters]=useState([true,true,true]),[note,say]=useState(''),[panel,popup]=useState(null),[view,go]=useState(0),[tab,setTab]=useState(0)
+ const [pref]=useState(initial),[game,setGame]=useState(pref.game??0),[ids,setIds]=useState((pref.ids||[0,1,2,3]).filter(id=>[0,1,2,3].includes(id))),[savedMode,choose]=useState(pref.mode??1),[strength,setStrength]=useState(pref.strength??55),[speed,setSpeed]=useState(pref.speed??30),[custom,setCustom]=useState(pref.custom??-1),[saved,save]=useState(pref.saved||[]),[rem,setRem]=useState(pref.rem||{}),[day,pick]=useState(today),[filters,setFilters]=useState([true,true,true]),[note,say]=useState(''),[panel,popup]=useState(null),[view,go]=useState(0),[tab,setTab]=useState(0)
  const handle=useRef(null),theme=custom>=0?custom:Math.max(0,game)
- useEffect(()=>{try{localStorage.setItem(storage,JSON.stringify({game,ids,mode,strength,speed,custom,saved,rem}))}catch{}},[game,ids,mode,strength,speed,custom,saved,rem])
+ const mode=matchMedia('(prefers-reduced-motion:reduce)').matches?0:savedMode
+ useEffect(()=>{try{localStorage.setItem(storage,JSON.stringify({game,ids,mode:savedMode,strength,speed,custom,saved,rem}))}catch{}},[game,ids,savedMode,strength,speed,custom,saved,rem])
  const data=React.useMemo(()=>normalize(replay?replayEvents:snapshot.events,games),[replay])
  const ongoing=e=>e.start<=now&&now<e.end
  const shown=ids.filter(id=>catalog.includes(id))
- useEffect(()=>{if(game>=0&&!catalog.includes(game))setGame(catalog[0]??-1)},[replay])
- const events=data.filter(e=>game<0?shown.includes(e.g):e.g===game)
+ useEffect(()=>{
+  if(!replay&&!ids.some(id=>catalog.includes(id)))setIds(current=>[...new Set([...current,...catalog])].sort())
+  if(game>=0&&(!catalog.includes(game)||!ids.includes(game)))setGame(-1)
+ },[replay])
+ const events=data.filter(e=>shown.includes(e.g)&&(game<0||e.g===game))
  const latest=featured(events,now)
- const palette=skin(theme,custom,latest)
+ const poster=game>=0?games[game].pic:games[shown[0]??0].pic
+ const palette=skin(theme,custom,{accent:accents?.[poster]||latest?.accent})
  useEffect(()=>{pick(today);setTab(0)},[replay,today])
  function notify(s){say(s);clearTimeout(handle.current);handle.current=setTimeout(()=>say(''),1900)}
  function toggleAlarm(e,n){const copy={...rem},on=e.id in rem;if(on)delete copy[e.id];else copy[e.id]=n;setRem(copy);notify(on?'已取消提醒':`已保存结束前 ${terms[n]}提醒 · 仅本机演示`)}

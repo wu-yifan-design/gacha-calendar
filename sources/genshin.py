@@ -30,6 +30,7 @@ _RANGE = re.compile(
     r"(\d{4}/\d{1,2}/\d{1,2})\s+(\d{1,2}:\d{2})"
 )
 _UPDATE = re.compile(r"(\d{4}/\d{1,2}/\d{1,2})\s+(\d{1,2}:\d{2})\s*开始")
+_HOURS = re.compile(r"预计\s*(\d+)\s*个?小时")
 
 
 class _Text(HTMLParser):
@@ -96,24 +97,41 @@ def _event(info, title, kind, start, end, summary, image, after=False):
     return item
 
 
-def _version_start(get_json):
+def _version_windows(get_json):
+    """每个版本用维护开始时间加上公告写明的预计时长，作为“版本更新后”的开启时刻。"""
     listing = get_json(_LIST.format(channel=721, page=1))
-    rows = listing.get("data", {}).get("list") or []
-    note = next((row for row in rows if "版本更新说明" in row.get("sTitle", "")), None)
-    if not note:
-        return None, None
-    detail = get_json(_DETAIL.format(info=note["iInfoId"])).get("data") or {}
-    lines = _plain(detail.get("sContent"))
-    for index, line in enumerate(lines):
-        if line == "〓更新时间〓" and index + 1 < len(lines):
-            match = _UPDATE.search(lines[index + 1])
-            if match:
-                version = re.search(r"(\d+\.\d+)版本", note.get("sTitle", ""))
-                return _when(match.group(1), match.group(2)), version.group(1) if version else None
-    return None, None
+    if listing.get("retcode") not in (0, None):
+        raise ValueError("原神版本说明列表返回异常")
+    windows = {}
+    for note in listing.get("data", {}).get("list") or []:
+        title = note.get("sTitle") or ""
+        version = re.search(r"(\d+\.\d+)版本", title)
+        if "版本更新说明" not in title or not version:
+            continue
+        detail = get_json(_DETAIL.format(info=note["iInfoId"])).get("data") or {}
+        lines = _plain(detail.get("sContent"))
+        found = None
+        for index, line in enumerate(lines):
+            if line == "〓更新时间〓" and index + 1 < len(lines):
+                text = lines[index + 1]
+                match, hours = _UPDATE.search(text), _HOURS.search(text)
+                if match and hours:
+                    found = _when(match.group(1), match.group(2)) + timedelta(hours=int(hours.group(1)))
+                break
+        if found is None:
+            raise ValueError(f"原神 {version.group(1)} 版本说明没有可核对的维护结束时间")
+        windows[version.group(1)] = found
+    return windows
 
 
-def _from_detail(detail, version_start, version):
+def _after_start(noted, windows):
+    start = windows.get(noted)
+    if start is None:
+        raise ValueError(f"原神 {noted} 版本更新时间缺失")
+    return start
+
+
+def _from_detail(detail, windows):
     info = detail.get("iInfoId")
     title = (detail.get("sTitle") or "").strip()
     if not isinstance(info, int) or not title or any(word in title for word in _SKIP):
@@ -126,9 +144,7 @@ def _from_detail(detail, version_start, version):
         day, clock, noted, end_day, end_clock = wish.groups()
         after = bool(noted)
         if after:
-            if noted != version or version_start is None:
-                return None
-            start = version_start
+            start = _after_start(noted, windows)
         elif day and clock:
             start = _when(day, clock)
         else:
@@ -146,9 +162,7 @@ def _from_detail(detail, version_start, version):
         day, clock, noted, end_day, end_clock = match.groups()
         after = bool(noted)
         if after:
-            if noted != version or version_start is None:
-                return None
-            start = version_start
+            start = _after_start(noted, windows)
         else:
             start = _when(day, clock)
         kind = "gift" if "签到" in title else "event"
@@ -159,7 +173,7 @@ def _from_detail(detail, version_start, version):
 
 
 def fetch(get_json) -> list[dict]:
-    version_start, version = _version_start(get_json)
+    windows = _version_windows(get_json)
     events = {}
     for page in (1, 2, 3):
         listing = get_json(_LIST.format(channel=719, page=page))
@@ -175,7 +189,7 @@ def fetch(get_json) -> list[dict]:
             detail = get_json(_DETAIL.format(info=info)).get("data") or {}
             if detail.get("iInfoId") != info:
                 raise ValueError("原神公告内容与索引不符")
-            event = _from_detail(detail, version_start, version)
+            event = _from_detail(detail, windows)
             if event:
                 events[event["id"]] = event
     return sorted(events.values(), key=lambda item: (item["start"], item["id"]))

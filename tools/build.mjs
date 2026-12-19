@@ -50,6 +50,7 @@ async function main() {
   const posters = JSON.parse(await readFile(path.join(root, 'calendar/posters.json'), 'utf8'))
   const art = {}
   const thumbs = {}
+  const accents = {}
   for (const [key, item] of Object.entries(posters)) {
     try {
       const bytes = await download(item.url)
@@ -57,6 +58,7 @@ async function main() {
       const made = await processImage(bytes, focal)
       art[key] = 'art/' + made.hero
       thumbs[key] = 'art/' + made.thumb
+      accents[key] = made.accent
       await copyFile(path.join(artDir, made.hero), path.join(outDir, 'art', made.hero))
       await copyFile(path.join(artDir, made.thumb), path.join(outDir, 'art', made.thumb))
     } catch (err) {
@@ -80,7 +82,7 @@ async function main() {
   }
   const built = path.join(root, 'calendar/.built-events.json')
   await writeFile(built, JSON.stringify(snapshot))
-  const artModule = `export const art=${JSON.stringify(art)};export const thumbs=${JSON.stringify(thumbs)};`
+  const artModule = `export const art=${JSON.stringify(art)};export const thumbs=${JSON.stringify(thumbs)};export const accents=${JSON.stringify(accents)};`
   const bundled = await esbuild.build({
     entryPoints: [path.join(root, 'calendar/App.jsx')],
     bundle: true,
