@@ -3,7 +3,7 @@ name: Update & Deploy
 on:
   schedule:
     - cron: '0 2 * * *'   # 每天 UTC 2:00 (北京时间 10:00)
-  workflow_dispatch:        # 手动触发
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -16,22 +16,40 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Setup Python
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: '3.12'
 
-      - name: Run update script
-        run: python fetch_updates.py --data data.json --sync-html index.html
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
 
-      - name: Commit and push if changed
+      - name: Install dependencies
+        run: |
+          npm ci
+          python -m pip install -r requirements-art.txt
+
+      - name: Fetch official schedules
+        run: python tools/update.py
+
+      - name: Build calendar
+        run: npm run build
+
+      - name: Commit schedule if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data.json index.html
+          git add calendar/events.json
           if git diff --staged --quiet; then
             echo "No changes, skipping commit."
           else
-            git commit -m "Auto update: game data refreshed [skip ci]"
+            git commit -m "Auto update: official schedules refreshed [skip ci]"
             git push
           fi
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: tideform
+
+      - uses: actions/deploy-pages@v4

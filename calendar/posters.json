@@ -1,0 +1,200 @@
+{
+  "main": {
+    "source": "https://x.com/Wuthering_Waves/status/1968147905258082804",
+    "url": "https://pbs.twimg.com/media/G09u4iqaEAIn1dy.jpg"
+  },
+  "iuno": {
+    "source": "https://x.com/Wuthering_Waves/status/1969704405722386710",
+    "url": "https://pbs.twimg.com/media/G1MwVI9a8AAG1j4.jpg"
+  },
+  "augusta": {
+    "source": "https://x.com/Wuthering_Waves/status/1967121137013239871",
+    "url": "https://pbs.twimg.com/media/G0pBgx1aMAEMbUj.jpg"
+  },
+  "gift": {
+    "source": "https://x.com/Wuthering_Waves/status/1967498624511959246",
+    "url": "https://pbs.twimg.com/media/G03KKZeakAE4pWI.jpg"
+  },
+  "gauntlet": {
+    "source": "https://x.com/Wuthering_Waves/status/1967786771053256981",
+    "url": "https://pbs.twimg.com/media/G04tAltbQAA-Fcy.jpg",
+    "crop": [
+      0.47,
+      0.12,
+      0.48,
+      0.67
+    ]
+  },
+  "moon": {
+    "source": "https://x.com/Wuthering_Waves/status/1970684626185121935",
+    "url": "https://pbs.twimg.com/media/G1g8faWaoAAMDw4.jpg",
+    "crop": [
+      0.37,
+      0.1,
+      0.59,
+      0.8
+    ]
+  },
+  "night": {
+    "source": "https://x.com/Wuthering_Waves/status/1954422460771975264",
+    "url": "https://pbs.twimg.com/media/Gx65kPfaYAAJ9Cj.jpg",
+    "crop": [
+      0.21,
+      0,
+      0.79,
+      0.59
+    ]
+  },
+  "day": {
+    "source": "https://x.com/Wuthering_Waves/status/1960900147434676267",
+    "url": "https://pbs.twimg.com/media/GzWmD4Ba4AIXyKV.jpg"
+  },
+  "travel": {
+    "source": "https://x.com/Wuthering_Waves/status/1969612554248077549",
+    "url": "https://pbs.twimg.com/media/G1M6yaDbEAAHupb.jpg"
+  },
+  "sky": {
+    "source": "https://x.com/Wuthering_Waves/status/1969612554248077549",
+    "url": "https://pbs.twimg.com/media/G1M6z1GbkAAxeB0.jpg"
+  },
+  "lauma": {
+    "source": "https://x.com/GenshinImpact/status/2027956996708647243",
+    "url": "https://pbs.twimg.com/media/HCQ1cvLXsAArrNN.jpg",
+    "crop": [
+      0.057,
+      0.06,
+      0.86,
+      0.85
+    ]
+  },
+  "nahida": {
+    "source": "https://x.com/GenshinImpact/status/1964901528256344524",
+    "url": "https://pbs.twimg.com/media/G0S7hTOXsAAV3nD.jpg",
+    "crop": [
+      0.38,
+      0.016,
+      0.29,
+      0.556
+    ]
+  },
+  "flins": {
+    "source": "https://x.com/GenshinImpact/status/1971122515192733804",
+    "url": "https://pbs.twimg.com/media/G1rVeU5XAAIOboa.jpg",
+    "crop": [
+      0.385,
+      0.015,
+      0.32,
+      0.612
+    ]
+  },
+  "forest": {
+    "source": "https://x.com/GenshinImpact/status/1961428880457138302",
+    "url": "https://pbs.twimg.com/media/GzhlK_UXMAAVOXb.jpg",
+    "crop": [
+      0.04,
+      0.025,
+      0.95,
+      0.69
+    ]
+  },
+  "cerydra": {
+    "source": "https://x.com/honkaistarrail/status/1963512359831368032",
+    "url": "https://pbs.twimg.com/media/Gz_MFXGW0AANI9h.jpg",
+    "crop": [
+      0.021,
+      0,
+      0.41,
+      0.91
+    ]
+  },
+  "cast": {
+    "source": "https://x.com/houkaistarrail/status/1951621508087873892",
+    "url": "https://pbs.twimg.com/media/GxWNasDXgAEs1RA.jpg",
+    "crop": [
+      0.001,
+      0.031,
+      0.85,
+      0.63
+    ]
+  },
+  "ever": {
+    "source": "https://x.com/honkaistarrail/status/1966469329936876004",
+    "url": "https://pbs.twimg.com/media/G0pNbRSXoAAdQIV.jpg",
+    "crop": [
+      0.053,
+      0.18,
+      0.41,
+      0.67
+    ]
+  },
+  "seed": {
+    "source": "https://x.com/ZZZ_EN/status/1965626356487671941",
+    "url": "https://pbs.twimg.com/media/G0dOtVlXwAA_B9K.jpg",
+    "crop": [
+      0.128,
+      0,
+      0.872,
+      1
+    ]
+  },
+  "sea": {
+    "source": "https://x.com/ZZZ_EN/status/1965626356487671941",
+    "url": "https://pbs.twimg.com/media/G0dOvRbWwAAOSLS.jpg",
+    "crop": [
+      0,
+      0.03,
+      0.805,
+      0.96
+    ]
+  },
+  "battle": {
+    "source": "https://x.com/ZZZ_EN/status/1958860749889212539",
+    "url": "https://pbs.twimg.com/media/Gy8dFwVboAARU5Q.jpg",
+    "crop": [
+      0.015,
+      0.04,
+      0.48,
+      0.96
+    ]
+  },
+  "orphie": {
+    "source": "https://x.com/ZZZ_EN/status/1972149286713557470",
+    "url": "https://pbs.twimg.com/media/G15jNImbsAAg9xz.jpg",
+    "crop": [
+      0.29,
+      0.14,
+      0.64,
+      0.84
+    ]
+  },
+  "training": {
+    "source": "https://x.com/ZZZ_EN/status/1958860749889212539",
+    "url": "https://pbs.twimg.com/media/Gy8dFwDbAAAQs4x.jpg",
+    "crop": [
+      0.02,
+      0,
+      0.5,
+      0.97
+    ]
+  },
+  "picnic": {
+    "source": "https://x.com/ZZZ_EN/status/1958856717317677116",
+    "url": "https://pbs.twimg.com/media/Gy8c7jgboAIehzt.jpg",
+    "crop": [
+      0.03,
+      0,
+      0.95,
+      0.71
+    ]
+  },
+  "rails": {
+    "source": "https://x.com/honkaistarrail/status/1936033797297824152",
+    "url": "https://pbs.twimg.com/media/Gt4sekhWEAAaH7p.jpg",
+    "crop": [
+      0.011,
+      0.162,
+      0.125,
+      0.457
+    ]
+  }
+}

@@ -21,13 +21,14 @@ from urllib.parse import urlparse
 
 PORT = 8888
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+SITE_DIR = os.path.join(SCRIPT_DIR, "tideform") if os.path.isfile(os.path.join(SCRIPT_DIR, "tideform", "index.html")) else SCRIPT_DIR
 
 
 class CalendarHandler(SimpleHTTPRequestHandler):
     """自定义请求处理：静态文件 + API 端点"""
 
     def __init__(self, *args, **kwargs):
-        super().__init__(*args, directory=SCRIPT_DIR, **kwargs)
+        super().__init__(*args, directory=SITE_DIR, **kwargs)
 
     def end_headers(self):
         self.send_header("Access-Control-Allow-Origin", "*")
@@ -198,7 +199,7 @@ class CalendarHandler(SimpleHTTPRequestHandler):
 def main():
     print(f"二游更新日历 — 本地服务器")
     print(f"地址: http://localhost:{PORT}")
-    print(f"目录: {SCRIPT_DIR}")
+    print(f"目录: {SITE_DIR}")
     print(f"按 Ctrl+C 停止服务器\n")
 
     server = HTTPServer(("localhost", PORT), CalendarHandler)

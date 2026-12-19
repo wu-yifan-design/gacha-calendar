@@ -1,0 +1,6 @@
+# Python 3.11+; no separate model downloads.
+Pillow==13.0.0
+# AnimeFace wheels bundle libnvxs (NYSL); Python wrapper: Apache-2.0.
+animeface==2.0.3 ; platform_python_implementation == "CPython" and python_version < "3.14" and ((sys_platform == "linux" and platform_machine == "x86_64") or (sys_platform == "darwin" and platform_machine == "arm64"))
+# Optional for photographic portraits: opencv-python-headless==4.14.0.94
+# (OpenCV 5 removed CascadeClassifier and bundled Haar cascades.)

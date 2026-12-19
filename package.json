@@ -1,0 +1,24 @@
+{
+  "name": "tideform-calendar",
+  "private": true,
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "start": "npm run build && python3 server.py",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node tests/browser.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@heroui/react": "^3.2.9",
+    "@heroui/styles": "^3.2.9",
+    "lucide-react": "^1.94.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "shaders": "^5.1.2"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3"
+  }
+}
