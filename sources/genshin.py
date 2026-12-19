@@ -179,6 +179,23 @@ def _from_detail(detail, windows):
     return None
 
 
+def wishes(event):
+    """Keep the original bookmark on the character entry. Group weapons by period."""
+    if event["kind"] != "banner":
+        return [event]
+    groups = []
+    for label, field in (("角色", "characters"), ("武器", "weapons")):
+        match = re.search(r"5星" + label + r"\s*((?:「[^」]+」[、\s]*)+)", event["summary"])
+        if not match:
+            continue
+        names = re.findall(r"「([^」]+)」", match[1])
+        if field == "characters":
+            names = [re.sub(r"[（(][^）)]+[）)]$", "", name).split("·")[-1] for name in names]
+        groups.append({**event, "id": event["id"] + (":weapons" if groups else ""),
+                       "pool": label + "祈愿", field: names})
+    return groups or [event]
+
+
 def fetch(get_json) -> list[dict]:
     windows = _version_windows(get_json)
     events = {}
@@ -198,5 +215,6 @@ def fetch(get_json) -> list[dict]:
                 raise ValueError("原神公告内容与索引不符")
             event = _from_detail(detail, windows)
             if event:
-                events[event["id"]] = event
+                for group in wishes(event):
+                    events[group["id"]] = group
     return sorted(events.values(), key=lambda item: (item["start"], item["id"]))

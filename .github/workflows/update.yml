@@ -1,22 +1,29 @@
-name: Update & Deploy
+name: Test, update and deploy
 
 on:
+  pull_request:
+    branches: [main]
   schedule:
-    - cron: '0 2 * * *'   # 每天 UTC 2:00 (北京时间 10:00)
+    - cron: '0 2 * * *'  # 10:00 Beijing time
   workflow_dispatch:
   push:
     branches: [main]
 
+concurrency:
+  group: tideform-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 permissions:
-  contents: write
-  pages: write
-  id-token: write
+  contents: read
 
 jobs:
-  update:
+  build:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-python@v5
         with:
@@ -32,26 +39,65 @@ jobs:
           npm ci
           python -m pip install -r requirements-art.txt
 
+      - name: Run offline tests
+        run: npm test
+
       - name: Fetch official schedules
-        run: python tools/update.py
+        if: github.ref == 'refs/heads/main'
+        run: npm run update
 
       - name: Build calendar
         run: npm run build
 
+      - name: Check desktop, mobile and replay
+        run: npm run test:browser
+
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: tideform
+
+      - uses: actions/upload-artifact@v4
+        if: github.ref == 'refs/heads/main'
+        with:
+          name: schedule
+          path: calendar/events.json
+          retention-days: 1
+
+  save:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: schedule
+          path: calendar
       - name: Commit schedule if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add calendar/events.json
-          if git diff --staged --quiet; then
-            echo "No changes, skipping commit."
-          else
+          if ! git diff --staged --quiet; then
             git commit -m "Auto update: official schedules refreshed [skip ci]"
             git push
           fi
 
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: tideform
-
-      - uses: actions/deploy-pages@v4
+  deploy:
+    needs: save
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy Tideform
+        id: deployment
+        uses: actions/deploy-pages@v4

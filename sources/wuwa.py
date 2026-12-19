@@ -10,6 +10,7 @@ _ROOT = "https://media-cdn-mingchao.kurogame.com/akiwebsite/website2.0"
 _API = f"{_ROOT}/json/G152/zh"
 _TZ = timezone(timedelta(hours=8))
 _NOTICE = re.compile(r"(\d+\.\d+)版本(内容说明|更新维护预告)$")
+_GUIDE = re.compile(r"版本资讯\s*[|｜]\s*(\d+\.\d+)版本")
 _HEADING = re.compile(r"\[([^\[\]]{1,60})\]([\w・]{0,20}(?:活动|签到|唤取))")
 _STAMP = r"(\d{4}年\d{1,2}月\d{1,2}日\s*\d{1,2}:\d{2})"
 _PERIOD = re.compile(
@@ -28,15 +29,15 @@ class _Article(HTMLParser):
     def __init__(self):
         super().__init__()
         self.parts = []
-        self.image = None
+        self.images = []
 
     def handle_starttag(self, tag, attrs):
         if tag in ("p", "div", "br"):
             self.parts.append("\n")
-        elif tag == "img" and not self.image:
+        elif tag == "img":
             src = dict(attrs).get("src") or ""
             if src.startswith(f"{_ROOT}/images/"):
-                self.image = src
+                self.images.append(src)
 
     def handle_endtag(self, tag):
         if tag in ("p", "div"):
@@ -49,6 +50,10 @@ class _Article(HTMLParser):
 def _timestamp(value):
     dt = datetime.strptime(re.sub(r"\s+", "", value), "%Y年%m月%d日%H:%M")
     return dt.replace(tzinfo=_TZ)
+
+
+def event_id(version, title):
+    return f"wuwa:{version}:" + blake2s(title.encode(), digest_size=8).hexdigest()
 
 
 def _events(article, version):
@@ -104,21 +109,21 @@ def _events(article, version):
                 continue
         if label == "更新维护":
             title = f"{version}版本更新维护"
-            kind = key = "update"
+            kind = "update"
             summary = "版本更新维护期间无法登录游戏，实际结束时间以官方通知为准。"
             maintenance_end = end
         elif heading:
             title, category = heading
             kind = "banner" if "唤取" in category else "gift" if "签到" in category else "event"
             summary = "".join(description) or category
-            key = blake2s(title.encode(), digest_size=8).hexdigest()
         else:
             continue
         heading = None
         if end <= start:
             continue
         event = {
-            "id": f"wuwa:{version}:{key}",
+            "id": f"wuwa:{version}:update" if kind == "update" else event_id(version, title),
+            "version": version,
             "game": "wuwa",
             "title": title,
             "kind": kind,
@@ -129,6 +134,8 @@ def _events(article, version):
         }
         if after:
             event["update"] = True
+        if kind == "update" and body.images:
+            event["image"] = body.images[0]
         yield event
 
 
@@ -151,6 +158,11 @@ def fetch(get_json) -> list[dict]:
         article = get_json(f"{_API}/article/{article_id}.json")
         if article["articleId"] != article_id or article.get("gameId") != "G152":
             raise ValueError("鸣潮公告内容与索引不符")
-        for event in _events(article, version):
+        parsed = list(_events(article, version))
+        if article.get("articleTitle") and not any(row["kind"] == "update" for row in parsed):
+            raise ValueError(f"鸣潮 {version} 维护时段缺失")
+        if "内容说明" in article.get("articleTitle", "") and len(parsed) == 1:
+            raise ValueError(f"鸣潮 {version} 版本说明未解析出活动")
+        for event in parsed:
             events[event["id"]] = event
     return sorted(events.values(), key=lambda e: (e["start"], e["id"]))

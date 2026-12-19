@@ -18,12 +18,14 @@ MAX_SIDE = 8192
 SIZES = {"hero": (1280, 720), "thumb": (320, 320)}
 
 
-def _decode(content: bytes) -> Image.Image:
-    if not 0 < len(content) <= MAX_BYTES:
-        raise ValueError("素材为空或超过 12 MiB")
+def _decode(content: bytes, *, sheet=False) -> Image.Image:
+    limit = 24 * 1024**2 if sheet else MAX_BYTES
+    if not 0 < len(content) <= limit:
+        raise ValueError("素材为空或超过大小限制")
     try:
         with Image.open(io.BytesIO(content), formats=("JPEG", "PNG", "WEBP")) as src:
-            if max(src.size) > MAX_SIDE or src.width * src.height > MAX_PIXELS:
+            side, pixels = (20000, 22000000) if sheet else (MAX_SIDE, MAX_PIXELS)
+            if max(src.size) > side or src.width * src.height > pixels:
                 raise ValueError("图片分辨率超限")
             if getattr(src, "is_animated", False):
                 raise ValueError("不支持动图")
@@ -112,9 +114,19 @@ def _encode(image: Image.Image, size: tuple[int, int], focal: tuple[float, float
 
 def process(content: bytes, output_dir: Path, focal: tuple[float, float] | None = None) -> dict:
     """Create two content-addressed WebPs and return JSON-ready relative names."""
+    return render(_decode(content), output_dir, focal)
+
+
+def region(sheet: Image.Image, box) -> Image.Image:
+    x, y, right, bottom = box
+    if not (0 <= x < right <= sheet.width and 0 <= y < bottom <= sheet.height):
+        raise ValueError("长图裁切区域越界")
+    return sheet.crop(box)
+
+
+def render(image: Image.Image, output_dir: Path, focal=None) -> dict:
     if focal is not None and (len(focal) != 2 or not all(0 <= v <= 1 for v in focal)):
         raise ValueError("焦点坐标必须在 0 到 1 之间")
-    image = _decode(content)
     if focal is None:
         preview = ImageOps.contain(image, (768, 768)) if max(image.size) > 768 else image
         point = _face(preview) or _saliency(preview)

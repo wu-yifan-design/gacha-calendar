@@ -7,8 +7,8 @@ ROOT = Path(__file__).parent / "fixtures"
 
 class WuwaTests(unittest.TestCase):
     def test_reads_explicit_range_and_update_relative_start(self):
-        menu = json.loads((ROOT / "wuwa-menu.json").read_text())
-        article = json.loads((ROOT / "wuwa-article.json").read_text())
+        menu = json.loads((ROOT / "wuwa-menu.json").read_text(encoding="utf-8"))
+        article = json.loads((ROOT / "wuwa-article.json").read_text(encoding="utf-8"))
         def get_json(url):
             if url.endswith("MainMenu.json"):
                 return menu

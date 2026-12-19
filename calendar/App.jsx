@@ -4,14 +4,14 @@ import {Button, Card, Tabs, Switch, Slider} from '@heroui/react'
 import {CalendarDays,Bell,ChevronLeft,ChevronRight,ArrowUpRight,Bookmark,Check,X,Clock3,Orbit,Palette,Sparkles,CloudMoon,Moon,SwatchBook,Waves,LayoutGrid,Plus,ChevronsRight,CalendarClock,History} from 'lucide-react'
 import {Atmosphere,Sky} from './Atmosphere'
 import {games,themes,colors,skin} from './themes.mjs'
-import {calc,at,md,full,weekday,date,pad,monthGrid,byStart,byEnd,normalize,featured} from './schedule.mjs'
+import {calc,at,md,full,weekday,date,pad,monthGrid,byStart,byEnd,normalize,featured,sourceHealth} from './schedule.mjs'
 import replayEvents from './replay.json'
 import snapshot from './events.json'
 import {art,thumbs,accents} from 'calendar-art'
 const C=createContext({}), use=()=>useContext(C)
 const storage='tideform:calendar:1'
 const framed=(src,fallback)=>src?.startsWith('art/')?'50% 50%':fallback
-const titleOf=e=>e.name===e.title||!e.type&&e.tag!=='武器唤取'?e.name:e.title
+const titleOf=e=>e.weapons||e.characters||e.name===e.title||!e.type&&e.tag!=='武器唤取'?e.name:e.title
 const modes=[['静态',Moon],['潮光',Waves],['极光',Sparkles]]
 const icons=[['今日',Orbit],['日历',CalendarDays],['追踪',Bookmark],['外观',SwatchBook]]
 const terms=['1 小时','6 小时','1 天','3 天']
@@ -67,8 +67,10 @@ function OfficialCaption({event,setReplay}){
  const {open}=use()
  if(!event)return <div className="caption"><div className="over"><span/>官网日程</div><h1>暂无活动</h1><div className="subtitle">当前公告里没有可核对起止时间的日程</div><div className="actions"><Btn cls="see" go={()=>setReplay(true)}>查看历史回放<ChevronsRight size={17}/></Btn></div></div>
  return <div className="caption"><div className="over"><span/>{event.tag}</div>
- <h1>{event.name}</h1>
- <div className="subtitle">{event.update?'版本更新后开启':event.tag}</div>
+ <h1>{event.characters?.length>1 ? event.characters.map((name,i)=>
+  <span className="poolName" key={name}>{name}{i<event.characters.length-1?'、':''}</span>
+ ) : event.name}</h1>
+ <div className="subtitle">{event.title!==event.name?event.title:(event.update?'版本更新后开启':date(event.start)+' 开启')}</div>
  <Countdown e={event}/>
  <div className="actions"><Btn cls="see" go={()=>open(event)}>查看详情<ChevronsRight size={17}/></Btn><Fav e={event}/></div></div>
 }
@@ -86,9 +88,10 @@ function Hero(){
  return <button key={g} style={colors(g)} onClick={()=>select(g)} aria-label={'进入'+a.name}>
  <img alt="" src={art[a.pic]} style={{objectPosition:framed(art[a.pic],a.focus)}}/><div><b>{a.short}</b><span>{list.length?md(calc(list[0].end))+' 最早截止':'暂无进行中活动'}</span></div><ArrowUpRight size={17}/></button>
  })}</div></div>
- const a=games[game],e=featured(events,now,replay?a.pic:null),Sig=a.symbol
- return <div className={'rim frame-'+a.frame} onTouchStart={ev=>touch.current=ev.touches.length===1?ev.touches[0]:null} onTouchEnd={swipe}><div className={'hero skin-'+a.frame+(replay?'':' official')}>
- <div className="painting"><img alt={e?.name||a.name} src={replay?(e?.hero||art[e?.pic||a.pic]):art[a.pic]} style={{objectPosition:framed(replay?(e?.hero||art[e?.pic||a.pic]):art[a.pic], replay?(e?.focal||a.focus):a.focus)}}/></div>
+ const a=games[game],e=replay?featured(events,now,a.pic):latest,Sig=a.symbol
+ const poster=e?.hero||art[e?.pic||a.pic]
+ return <div className={'rim frame-'+a.frame} onTouchStart={ev=>touch.current=ev.touches.length===1?ev.touches[0]:null} onTouchEnd={swipe}><div className={'hero skin-'+a.frame+(replay?'':' official')+(e?.hero?' illustrated':'')}>
+ <div className="painting"><img alt={e?.name||a.name} src={poster} style={{objectPosition:framed(poster,e?.focal||a.focus)}}/></div>
  <div className="vignette"/><svg className="orbital" aria-hidden="true" viewBox="0 0 310 360" fill="none" stroke="currentColor">
  {a.texture==='petals'?<g transform="translate(24 191)">{[0,30,60,90,120,150].map(a=><ellipse key={a} rx="177" ry="67" transform={`rotate(${a})`}/>)}</g>:<g transform="translate(24 190) rotate(-42)"><circle r="149"/><circle r="158" strokeDasharray="1 6" strokeWidth="5"/><circle r="109" strokeDasharray="290 60"/><ellipse rx="230" ry="53"/><circle cx="149" r="5" fill="currentColor"/></g>}
  </svg><div className="register"><Sig size={20}/> {a.name}<i/>{replay?a.version:'国服'}</div>
@@ -152,14 +155,31 @@ function Details({e,close}){
  <img src={e.hero||art[e.cover||e.pic]} alt="" style={{objectPosition:e.hero?framed(e.hero,e.focal):(e.cover?'44% 38%':framed(art[e.cover||e.pic],e.focal))}}/>
  <div className="row"><Icon label="关闭" autoFocus go={close}><X size={18}/></Icon><Fav e={e}/></div>
  <div className="name"><span>{games[e.g].name}　/　{e.tag}</span><h2>{e.name}</h2></div></div>
- <div className="inside"><div className="row"><h3>{e.name===e.title?'活动说明':e.title}</h3><a href={e.url} target="_blank" rel="noreferrer">查看公告 <ArrowUpRight size={14}/></a></div>
+ <div className="inside"><div className="row"><h3>{e.name===e.title?'活动说明':e.title}</h3><a href={e.url} target="_blank" rel="noreferrer">{e.origin==='notes'?'版本资讯':e.origin==='bilibili'?'官方动态':'查看公告'} <ArrowUpRight size={14}/></a></div>
  <p>{e.desc}</p>
+ {(e.also?.length || (e.artSource && e.artSource!==e.url))?<div className="references">
+ {e.artSource && e.artSource!==e.url && <a href={e.artSource} target="_blank" rel="noreferrer">配图出处 ↗</a>}
+ {e.also?.map((link,i)=><a key={link} href={link} target="_blank" rel="noreferrer">补充来源 {i+1} ↗</a>)}</div>:null}
  <Card className="duration"><div className="row"><small>开始时间</small><small>北京时间</small><small>结束时间</small></div><div className="row dates"><b>{e.update?md(calc(e.start))+' 更新后':date(e.start)}</b><span><i/><Sparkles size={12}/><i/></span><b>{date(e.end)}</b></div></Card>
  {e.end<=now?<Btn cls="cta done" go={close}>已结束 · 返回</Btn>:<>
  <div className="before">结束前提醒</div>
  <div className="choices">{terms.map((t,i)=><button key={i} aria-pressed={lead===i} onClick={()=>{setLead(i);if(on)setRem({...rem,[e.id]:i})}}>{t}</button>)}</div>
- <Btn cls={'cta '+(on?'done':'')} go={()=>toggleAlarm(e,lead)}>{on?<Check size={18}/>:<Bell size={17}/>}{on?'已设置提醒 · 点击取消':'设置提醒'}</Btn>
- <small className="hint">提醒仅保存在本机，不发送通知</small></>}</div></div>
+ <small className="hint">提醒仅保存在本机，不发送通知</small>
+ <Btn cls={'cta '+(on?'done':'')} go={()=>toggleAlarm(e,lead)}>{on?<Check size={18}/>:<Bell size={17}/>}{on?'已设置提醒 · 点击取消':'设置提醒'}</Btn></>}</div></div>
+}
+function Sources(){
+ const {catalog,now}=use()
+ return catalog.map(g=>{
+  const {id,name}=games[g],{state,checked,problem}=sourceHealth(snapshot,id,now)
+  return <section className="sourceInfo" key={id}>
+   <div className="row"><h3>{name} · 国服</h3><span>{state.count??state.kept} 项日程</span></div>
+   <p>{problem && <strong>{problem} · </strong>}{state.ok?'官网公告':'沿用上次快照'}{state.notes?'、版本长图':''}
+    <br/>{checked?'最近成功同步 '+date(Date.parse(checked)):'快照更新 '+date(Date.parse(snapshot.updated))}（北京时间）
+    <br/>B 站动态 · {state.bilibili?.ok?'已检查':'暂不可用，未补充新动态'}
+    {state.conflicts?.length>0 && <><br/>时间有分歧时优先采用官网公告。</>}
+   </p>
+  </section>
+ })
 }
 function Sheet({panel,close}){
  const {catalog,palette,theme,custom,setCustom,game,ids,manage,events,rem,mode,choose,strength,setStrength,speed,setSpeed}=use()
@@ -170,6 +190,7 @@ function Sheet({panel,close}){
  {typeof panel==='object'?<Details e={panel} close={close}/>:<div className="inside"><div className="row top"><h2>{panel}</h2><Icon label="关闭" autoFocus go={close}><X size={16}/></Icon></div>
  {panel==='管理游戏'&&<><p>选择要在日历中显示的游戏，至少保留一个。</p>{games.map((a,g)=>catalog.includes(g)&&<div key={g} className="pick"><Portrait g={g}/>{a.name}<Toggle title={'显示'+a.name} value={ids.includes(g)} go={v=>manage(g,v)}/></div>)}<Btn cls="cta" go={close}>完成</Btn></>}
  {panel==='我的提醒'&&<><p>{games[game]?.name||'全部游戏'} · 仅保存设置，不会发送通知。</p>{list.length?list.map(e=><Mini key={e.id} e={e} alarm/>):<div className="empty"><Bell/>点活动旁的铃铛即可添加提醒</div>}</>}
+ {panel==='数据来源'&&<Sources/>}
  {panel==='我的追踪'&&<Feed only/>}
  {panel==='外观'&&<section className="settings">
  <div className="sample"><Atmosphere theme={palette} mode={mode} speed={speed} strength={strength}/><Sky/><b>{palette.name} · {modes[mode][0]}</b></div>
@@ -188,7 +209,7 @@ function App(){
  useEffect(()=>{const t=setInterval(()=>tick(Date.now()),15000);return()=>clearInterval(t)},[])
  const now=replay?Date.parse('2025-09-17T10:08:00+08:00'):clock
  const today=calc(now)
- const catalog=replay?[0,1,2,3]:[0,1]
+ const catalog=games.flatMap((game,i)=>replay||!game.replayOnly?[i]:[])
  const [pref]=useState(initial),[game,setGame]=useState(pref.game??0),[ids,setIds]=useState((pref.ids||[0,1,2,3]).filter(id=>[0,1,2,3].includes(id))),[savedMode,choose]=useState(pref.mode??1),[strength,setStrength]=useState(pref.strength??55),[speed,setSpeed]=useState(pref.speed??30),[custom,setCustom]=useState(pref.custom??-1),[saved,save]=useState(pref.saved||[]),[rem,setRem]=useState(pref.rem||{}),[day,pick]=useState(today),[filters,setFilters]=useState([true,true,true]),[note,say]=useState(''),[panel,popup]=useState(null),[view,go]=useState(0),[tab,setTab]=useState(0)
  const handle=useRef(null),theme=custom>=0?custom:Math.max(0,game)
  const mode=matchMedia('(prefers-reduced-motion:reduce)').matches?0:savedMode
@@ -203,7 +224,7 @@ function App(){
  const events=data.filter(e=>shown.includes(e.g)&&(game<0||e.g===game))
  const latest=featured(events,now)
  const poster=game>=0?games[game].pic:games[shown[0]??0].pic
- const palette=skin(theme,custom,{accent:accents?.[poster]||latest?.accent})
+ const palette=skin(theme,custom,{accent:!replay&&game>=0&&latest?.hero?latest.accent:accents?.[poster]})
  useEffect(()=>{pick(today);setTab(0)},[replay,today])
  function notify(s){say(s);clearTimeout(handle.current);handle.current=setTimeout(()=>say(''),1900)}
  function toggleAlarm(e,n){const copy={...rem},on=e.id in rem;if(on)delete copy[e.id];else copy[e.id]=n;setRem(copy);notify(on?'已取消提醒':`已保存结束前 ${terms[n]}提醒 · 仅本机演示`)}
@@ -215,7 +236,9 @@ function App(){
  <div className="galaxy" aria-hidden="true"/><div className="shell">
  <header><div className="logo"><SymbolMark width={38}/><b>潮序</b><span>TIDEFORM</span></div>
  <button className="stamp" onClick={()=>setReplay(!replay)} aria-label={replay?'返回官网日程':'查看历史回放'}><CalendarClock size={16}/>{at(today).getUTCFullYear()}.{md(today)} <span>{replay?'回放 · 返回今天':'官网 · 查看回放'}</span></button>
- <div className="tools"><Btn cls="desktop" go={()=>popup('我的追踪')}><Bookmark size={17}/>我的追踪</Btn><Icon label="我的提醒" cls={events.some(e=>e.id in rem)?'has':''} go={()=>popup('我的提醒')}><Bell size={18}/></Icon><Icon label="外观" cls="desktop" go={()=>popup('外观')}><Palette size={18}/></Icon></div></header>
+ <div className="tools"><Btn cls="desktop" go={()=>popup('我的追踪')}><Bookmark size={17}/>我的追踪</Btn>
+ {!replay&&<Icon label="数据来源" cls={shown.some(g=>sourceHealth(snapshot,games[g].id,now).problem)?'has issue':''} go={()=>popup('数据来源')}><History size={18}/></Icon>}
+ <Icon label="我的提醒" cls={events.some(e=>e.id in rem)?'has':''} go={()=>popup('我的提醒')}><Bell size={18}/></Icon><Icon label="外观" cls="desktop" go={()=>popup('外观')}><Palette size={18}/></Icon></div></header>
  <div className="workspace"><Rail/><main className="primary" key={game}><Hero key={String(replay)}/><Feed/></main><Month key={'m'+game}/><div className="tracked"><Feed only/></div></div>
  <nav>{icons.map(([t,I],i)=><Btn key={t} aria-pressed={view===i} go={()=>{if(i===3)popup('外观');else{go(i);window.scrollTo(0,0)}}}><I size={20}/>{t}</Btn>)}</nav>
  </div>{panel!==null&&<Sheet key={panel.id??panel} panel={panel} close={()=>popup(null)}/>}{!panel&&toast}
