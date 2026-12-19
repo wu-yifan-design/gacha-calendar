@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {calc, monthGrid, normalize, featured} from '../calendar/schedule.mjs'
+import {calc, monthGrid, normalize, featured, sourceHealth} from '../calendar/schedule.mjs'
 
 const games = [{id:'wuwa', pic:'main'}, {id:'genshin', pic:'lauma'}]
 
@@ -39,4 +39,28 @@ test('featured event prefers the one ending soonest', () => {
     {id:'b', game:'wuwa', title:'早结束', kind:'event', start:'2026-12-01T04:00:00+08:00', end:'2026-12-21T04:00:00+08:00', source:'https://mc.kurogames.com/main/news/detail/1'},
   ], games)
   assert.equal(featured(events, now).title, '早结束')
+})
+
+test('active character banner uses its own art, title and source until the deadline', () => {
+  const start='2026-12-03T10:00:00+08:00', end='2026-12-21T11:59:00+08:00'
+  const rows=normalize([
+    {game:'wuwa',kind:'event',title:'活动',start,end:'2026-12-21T03:59:00+08:00'},
+    {game:'wuwa',kind:'banner',title:'牵翎祈万声',start,end,characters:['秧秧·玄翎'],pool:'角色唤取',
+     hero:'art/hero.webp',source:'https://mc.kurogames.com/main/news/detail/5748',origin:'notes'},
+  ],games)
+  const hero=featured(rows,Date.parse(start))
+  assert.equal(hero.name,'秧秧·玄翎')
+  assert.equal(hero.title,'牵翎祈万声')
+  assert.equal(hero.tag,'角色唤取')
+  assert.equal(hero.hero,'art/hero.webp')
+  assert.equal(hero.origin,'notes')
+  assert.equal(featured(rows,Date.parse(end)),undefined)
+})
+
+test('content age is independent of last official verification and optional feed outages',()=>{
+  const snapshot={status:{wuwa:{ok:true,bilibili:{ok:false}}},checked:{wuwa:'2026-12-19T10:00:00+08:00'}}
+  assert.equal(sourceHealth(snapshot,'wuwa',Date.parse('2026-12-20T11:00:00+08:00')).problem,null)
+  assert.equal(sourceHealth(snapshot,'wuwa',Date.parse('2026-12-21T11:00:00+08:00')).problem,'数据可能过期')
+  snapshot.status.wuwa.ok=false
+  assert.equal(sourceHealth(snapshot,'wuwa',0).problem,'官网同步失败')
 })

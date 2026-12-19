@@ -1,85 +1,36 @@
-import {createHash} from 'node:crypto'
-import {mkdir, readFile, writeFile, copyFile} from 'node:fs/promises'
+import {mkdir, readFile, writeFile} from 'node:fs/promises'
 import {existsSync} from 'node:fs'
-import {spawnSync} from 'node:child_process'
+import {execFileSync} from 'node:child_process'
 import path from 'node:path'
 import {fileURLToPath} from 'node:url'
 import * as esbuild from 'esbuild'
+import {python} from './python.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const artDir = path.join(root, 'calendar', 'art')
 const outDir = path.join(root, 'tideform')
-const cacheDir = path.join(root, 'calendar', '.cache')
-const hosts = new Set([
-  'pbs.twimg.com',
-  'media-cdn-mingchao.kurogame.com',
-  'fastcdn.mihoyo.com',
-  'upload-bbs.mihoyo.com',
-  'webstatic.mihoyo.com',
-])
-
-async function download(url) {
-  const host = new URL(url).hostname
-  if (!hosts.has(host)) throw new Error('blocked host ' + host)
-  const cached = path.join(cacheDir, createHash('sha1').update(url).digest('hex'))
-  if (existsSync(cached)) return readFile(cached)
-  const res = await fetch(url, {headers: {'User-Agent': 'TideformCalendar/1.0'}})
-  if (!res.ok) throw new Error(url + ' ' + res.status)
-  const bytes = Buffer.from(await res.arrayBuffer())
-  await writeFile(cached, bytes)
-  return bytes
-}
-
-function processImage(bytes, focal) {
-  const tmp = path.join(cacheDir, createHash('sha1').update(bytes).digest('hex'))
-  const input = tmp + '.img'
-  const py = existsSync(path.join(root, '.venv/bin/python')) ? path.join(root, '.venv/bin/python') : 'python3'
-  return writeFile(input, bytes).then(() => {
-    const args = [path.join(root, 'tools/artwork.py'), input, artDir]
-    if (focal) args.push('--focal', String(focal[0]), String(focal[1]))
-    const run = spawnSync(py, args, {encoding: 'utf8'})
-    if (run.status !== 0) throw new Error(run.stderr || run.stdout || 'artwork failed')
-    return JSON.parse(run.stdout)
-  })
-}
 
 async function main() {
-  await mkdir(artDir, {recursive: true})
-  await mkdir(cacheDir, {recursive: true})
   await mkdir(path.join(outDir, 'art'), {recursive: true})
+  const assets = JSON.parse(execFileSync(python, ['-X', 'utf8', '-m', 'tools.assets'], {
+    cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit']
+  }))
   const posters = JSON.parse(await readFile(path.join(root, 'calendar/posters.json'), 'utf8'))
-  const art = {}
-  const thumbs = {}
-  const accents = {}
-  for (const [key, item] of Object.entries(posters)) {
-    try {
-      const bytes = await download(item.url)
-      const focal = item.crop ? [item.crop[0] + item.crop[2] / 2, item.crop[1] + item.crop[3] / 2] : null
-      const made = await processImage(bytes, focal)
-      art[key] = 'art/' + made.hero
-      thumbs[key] = 'art/' + made.thumb
-      accents[key] = made.accent
-      await copyFile(path.join(artDir, made.hero), path.join(outDir, 'art', made.hero))
-      await copyFile(path.join(artDir, made.thumb), path.join(outDir, 'art', made.thumb))
-    } catch (err) {
-      console.warn('poster', key, err.message)
-    }
+  const art = {}, thumbs = {}, accents = {}
+  for (const key of Object.keys(posters)) {
+    if (!assets[key]) continue
+    const {hero, thumb, accent} = assets[key]
+    art[key] = hero
+    thumbs[key] = thumb
+    accents[key] = accent
   }
   const snapshot = JSON.parse(await readFile(path.join(root, 'calendar/events.json'), 'utf8'))
+  const checks = path.join(root, 'calendar/.checks.json')
+  snapshot.checked = existsSync(checks) ? JSON.parse(await readFile(checks, 'utf8')) : {}
   for (const event of snapshot.events) {
-    if (!event.image) continue
-    try {
-      const made = await processImage(await download(event.image))
-      event.hero = 'art/' + made.hero
-      event.thumb = 'art/' + made.thumb
-      event.accent = made.accent
-      event.focal = made.focal
-      await copyFile(path.join(artDir, made.hero), path.join(outDir, 'art', made.hero))
-      await copyFile(path.join(artDir, made.thumb), path.join(outDir, 'art', made.thumb))
-    } catch (err) {
-      console.warn('event art', event.id, err.message)
-    }
+    Object.assign(event, assets[event.id])
   }
+  if (process.env.CI && (!art.main || !art.lauma)) throw new Error('Missing core game posters')
+  console.log('Event artwork:', snapshot.events.filter(e => e.hero).length)
   const built = path.join(root, 'calendar/.built-events.json')
   await writeFile(built, JSON.stringify(snapshot))
   const artModule = `export const art=${JSON.stringify(art)};export const thumbs=${JSON.stringify(thumbs)};export const accents=${JSON.stringify(accents)};`

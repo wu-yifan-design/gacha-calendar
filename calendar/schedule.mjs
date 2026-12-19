@@ -30,13 +30,26 @@ export function normalize(rows,games) {
     const g=games.findIndex(game=>game.id===e.game)
     const [type,tag]=types[e.kind]
     const focal = Array.isArray(e.focal) ? `${Math.round(e.focal[0]*100)}% ${Math.round(e.focal[1]*100)}%` : (e.focal || '50% 40%')
-    return {...times,id:e.id,g,type,tag,name:e.title,title:e.title,desc:e.summary || '具体参与条件和奖励请查看游戏公告。',
+    const subjects=e.characters || e.weapons
+    return {...times,id:e.id,g,type,tag:e.pool || tag,name:subjects?.join('、') || e.title,title:e.title,
+      characters:e.characters,weapons:e.weapons,origin:e.origin,also:e.also,artSource:e.artSource,
+      desc:e.summary || '具体参与条件和奖励请查看游戏公告。',
       url:e.source,pic:games[g].pic,focal,image:e.image,hero:e.hero,thumb:e.thumb,accent:e.accent,update:!!e.update}
   })
 }
 
 export function featured(events,now,replayPic){
   if(replayPic)return events.find(e=>e.pic===replayPic)
-  return events.filter(e=>e.start<=now&&e.end>now).sort(byEnd)[0]
+  const active=events.filter(e=>e.start<=now&&e.end>now).sort(byEnd)
+  return active.find(e=>e.characters?.length) ?? active[0]
     ?? events.filter(e=>e.start>now).sort(byStart)[0]
+}
+
+export function sourceHealth(snapshot, id, now) {
+  const state=snapshot.status[id]
+  const checked=snapshot.checked?.[id]
+  const problem=!state?.ok ? '官网同步失败' : state.review?.length ? '版本资讯待核对'
+    : state.conflicts?.length ? '来源时间有分歧'
+    : now-Date.parse(checked||snapshot.updated)>36*3600000 ? '数据可能过期' : null
+  return {state, checked, problem}
 }

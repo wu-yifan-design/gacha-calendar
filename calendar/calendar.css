@@ -130,3 +130,27 @@ dialog::backdrop{background:#030812af;backdrop-filter:blur(10px)}.inside{padding
 
 .official .caption h1{font-size:clamp(26px,2.6vw,42px);letter-spacing:.04em;line-height:1.25;max-width:11em}
 .official .subtitle{max-width:16em}
+.official.illustrated .vignette{background:linear-gradient(0deg,#060e21dd,transparent 58%),linear-gradient(90deg,#050e20 1%,#08152af7 25%,#07152bc9 38%,transparent 68%)}
+.official.illustrated.skin-bloom .painting{left:38%;right:-5%}
+.official.illustrated.skin-bloom .painting img{object-position:left center!important}
+.official.illustrated.skin-bloom .vignette{background:linear-gradient(0deg,#061721ef,transparent 60%),linear-gradient(90deg,#08121d,var(--ink) 38%,transparent 66%)}
+.official.skin-bloom .caption h1{max-width:7em;display:block;text-wrap:balance}
+.poolName{display:inline-block;white-space:nowrap;letter-spacing:normal}
+.name{right:20px}.name h2{font-size:clamp(23px,3vw,30px);line-height:1.28;text-wrap:balance}
+.poster>img{mask-image:linear-gradient(black 32%,#0007 65%,transparent 98%)}
+.inside .row>a{white-space:nowrap;flex-shrink:0}.inside .row h3{line-height:1.5}
+.references{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.sourceInfo+.sourceInfo{border-top:1px solid var(--line);padding-top:16px}
+.sourceInfo .row span{color:var(--ice);font-size:13px}.sourceInfo strong{color:#ffd590}
+.issue:after{background:#ffbf68}
+@media(max-width:900px){
+ .official .caption h1{max-width:9em}.official .subtitle{font-size:13px;letter-spacing:.08em}
+ .official.illustrated.skin-lunar .painting{left:-24%;right:-2%}
+ .official.illustrated.skin-bloom .painting{left:48%}
+ .official.illustrated.skin-bloom .vignette{background:linear-gradient(0deg,#071622f9,transparent 65%),linear-gradient(90deg,#07121e,var(--ink) 48%,transparent 81%)}
+ .official.skin-bloom .caption h1{max-width:6.4em;font-size:23px}
+ .official.skin-bloom .subtitle{font-size:12px;letter-spacing:0}
+ .official.illustrated .vignette{background:linear-gradient(0deg,#030c1bef,transparent 78%),linear-gradient(90deg,#071124f5,#091631aa 38%,transparent 78%)}
+ .tools{gap:4px}header{gap:6px}.stamp{padding-left:7px}
+}
+@media(max-width:375px){.stamp{font-size:0;gap:0}.stamp span{font-size:10px}}

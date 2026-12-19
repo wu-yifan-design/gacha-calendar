@@ -1,28 +1,65 @@
 {
-  "updated": "2026-12-19T15:53:50+08:00",
+  "updated": "2026-12-19T17:08:41+08:00",
   "status": {
     "wuwa": {
       "ok": true,
-      "count": 8
+      "official": 8,
+      "notes": 17,
+      "bilibili": {
+        "ok": false,
+        "error": "HTTP 412"
+      },
+      "count": 25
     },
     "genshin": {
       "ok": true,
-      "count": 6
+      "official": 8,
+      "bilibili": {
+        "ok": false,
+        "error": "HTTP 412"
+      },
+      "count": 8
     }
   },
   "events": [
     {
       "id": "wuwa:3.8:update",
+      "version": "3.8",
       "game": "wuwa",
       "title": "3.8版本更新维护",
       "kind": "update",
       "start": "2026-11-12T04:00:00+08:00",
       "end": "2026-11-12T11:00:00+08:00",
       "source": "https://mc.kurogames.com/main/news/detail/5779",
-      "summary": "版本更新维护期间无法登录游戏，实际结束时间以官方通知为准。"
+      "summary": "版本更新维护期间无法登录游戏，实际结束时间以官方通知为准。",
+      "image": "https://media-cdn-mingchao.kurogame.com/akiwebsite/website2.0/images/1794326400000/tiufm6ypfdygo60cyh-1794390274713.png"
+    },
+    {
+      "game": "wuwa",
+      "version": "3.8",
+      "id": "wuwa:3.8:117b19eb1d8501d6",
+      "kind": "banner",
+      "start": "2026-11-12T11:00:00+08:00",
+      "end": "2026-12-21T11:59:00+08:00",
+      "source": "https://mc.kurogames.com/main/news/detail/5748",
+      "origin": "notes",
+      "image": "https://media-cdn-mingchao.kurogame.com/akiwebsite/website2.0/images/1794153600000/nsdxxhthbksko6wzfo-1794208731477.png",
+      "digest": "395b3797ad4f65558181041228c41d0317e37d439363b70cbe3ab32b8581097f",
+      "artSource": "https://mc.kurogames.com/main/news/detail/5748",
+      "title": "忆旅回响Ⅱ",
+      "pool": "角色忆旅唤取",
+      "box": [
+        83,
+        15694,
+        997,
+        16176
+      ],
+      "update": true,
+      "summary": "3.8 版本角色忆旅唤取，可选范围见官方版本资讯。"
     },
     {
       "id": "wuwa:3.8:469bf0c26862b6e9",
+      "version": "3.8",
       "game": "wuwa",
       "title": "第二索拉：未名之梦",
       "kind": "event",
@@ -30,10 +67,120 @@
       "end": "2026-12-21T11:59:00+08:00",
       "source": "https://mc.kurogames.com/main/news/detail/5779",
       "summary": "欢迎来到「第二索拉学院」！以校园生活为主题，《第二索拉》系列的全新模拟养成作品现已正式登场。列车缓缓停靠站台，随着播报声的指引，「你」将作为故事的主角，从遥远的他乡回到这个童年时曾生活过的小镇。在为期一年的校园生活中，规划日程、培养能力，与学院中的伙伴分享日常的欢笑、共同面对成长的挑战，携手迎接最终考察，书写属于你的「故事结局」……",
+      "update": true,
+      "image": "https://media-cdn-mingchao.kurogame.com/akiwebsite/website2.0/images/1794153600000/yvansvpmwbr0xav8ks-1794208710512.png",
+      "digest": "75f4d4b00c4a63ab6369c7dd63aff42726660a3515cacf8bfc0024deb691b11d",
+      "artSource": "https://mc.kurogames.com/main/news/detail/5748",
+      "box": [
+        96,
+        1140,
+        1020,
+        1632
+      ]
+    },
+    {
+      "game": "wuwa",
+      "version": "3.8",
+      "id": "wuwa:3.8:5ed47e04b2a317f5",
+      "kind": "gift",
+      "start": "2026-11-12T11:00:00+08:00",
+      "end": "2026-12-21T11:59:00+08:00",
+      "source": "https://mc.kurogames.com/main/news/detail/5748",
+      "origin": "notes",
+      "image": "https://media-cdn-mingchao.kurogame.com/akiwebsite/website2.0/images/1794153600000/yvansvpmwbr0xav8ks-1794208710512.png",
+      "digest": "75f4d4b00c4a63ab6369c7dd63aff42726660a3515cacf8bfc0024deb691b11d",
+      "artSource": "https://mc.kurogames.com/main/news/detail/5748",
+      "title": "忆旅赠礼",
+      "summary": "参与角色忆旅唤取，累计达到指定次数可领取奖励。",
+      "box": [
+        83,
+        5864,
+        997,
+        6347
+      ],
       "update": true
     },
     {
+      "game": "wuwa",
+      "version": "3.8",
+      "id": "wuwa:3.8:699ed03ad08a313a",
+      "kind": "banner",
+      "start": "2026-11-12T11:00:00+08:00",
+      "end": "2026-12-03T09:59:00+08:00",
+      "source": "https://mc.kurogames.com/main/news/detail/5748",
+      "origin": "notes",
+      "image": "https://media-cdn-mingchao.kurogame.com/akiwebsite/website2.0/images/1794153600000/nsdxxhthbksko6wzfo-1794208731477.png",
+      "digest": "395b3797ad4f65558181041228c41d0317e37d439363b70cbe3ab32b8581097f",
+      "artSource": "https://mc.kurogames.com/main/news/detail/5748",
+      "title": "倦客不知身近远",
+      "characters": [
+        "仇远"
+      ],
+      "box": [
+        83,
+        3628,
+        997,
+        4111
+      ],
+      "update": true,
+      "pool": "角色唤取",
+      "summary": "「倦客不知身近远」角色唤取期间，仇远的获取概率提升。"
+    },
+    {
+      "game": "wuwa",
+      "version": "3.8",
+      "id": "wuwa:3.8:8408a2d8eb46d118",
+      "kind": "banner",
+      "start": "2026-11-12T11:00:00+08:00",
+      "end": "2026-12-03T09:59:00+08:00",
+      "source": "https://mc.kurogames.com/main/news/detail/5748",
+      "origin": "notes",
+      "image": "https://media-cdn-mingchao.kurogame.com/akiwebsite/website2.0/images/1794153600000/nsdxxhthbksko6wzfo-1794208731477.png",
+      "digest": "395b3797ad4f65558181041228c41d0317e37d439363b70cbe3ab32b8581097f",
+      "artSource": "https://mc.kurogames.com/main/news/detail/5748",
+      "title": "裁竹",
+      "weapons": [
+        "裁竹"
+      ],
+      "box": [
+        83,
+        7123,
+        997,
+        7606
+      ],
+      "update": true,
+      "pool": "武器唤取",
+      "summary": "「裁竹」武器唤取期间，裁竹的获取概率提升。"
+    },
+    {
+      "game": "wuwa",
+      "version": "3.8",
+      "id": "wuwa:3.8:8451fb63bade5de8",
+      "kind": "banner",
+      "start": "2026-11-12T11:00:00+08:00",
+      "end": "2026-12-03T09:59:00+08:00",
+      "source": "https://mc.kurogames.com/main/news/detail/5748",
+      "origin": "notes",
+      "image": "https://media-cdn-mingchao.kurogame.com/akiwebsite/website2.0/images/1794153600000/nsdxxhthbksko6wzfo-1794208731477.png",
+      "digest": "395b3797ad4f65558181041228c41d0317e37d439363b70cbe3ab32b8581097f",
+      "artSource": "https://mc.kurogames.com/main/news/detail/5748",
+      "title": "符文烁醒之刻",
+      "characters": [
+        "西格莉卡"
+      ],
+      "box": [
+        83,
+        2463,
+        997,
+        2946
+      ],
+      "update": true,
+      "pool": "角色唤取",
+      "summary": "「符文烁醒之刻」角色唤取期间，西格莉卡的获取概率提升。"
+    },
+    {
       "id": "wuwa:3.8:9dca77e458b616e5",
+      "version": "3.8",
       "game": "wuwa",
       "title": "昔梦赠礼",
       "kind": "gift",
@@ -41,17 +188,137 @@
       "end": "2026-12-21T03:59:00+08:00",
       "source": "https://mc.kurogames.com/main/news/detail/5779",
       "summary": "活动开启期间，每日登录游戏，即可前往活动界面领取对应天数的签到奖励。",
-      "update": true
+      "update": true,
+      "image": "https://media-cdn-mingchao.kurogame.com/akiwebsite/website2.0/images/1794153600000/yvansvpmwbr0xav8ks-1794208710512.png",
+      "digest": "75f4d4b00c4a63ab6369c7dd63aff42726660a3515cacf8bfc0024deb691b11d",
+      "artSource": "https://mc.kurogames.com/main/news/detail/5748",
+      "box": [
+        83,
+        3190,
+        997,
+        3673
+      ]
+    },
+    {
+      "game": "wuwa",
+      "version": "3.8",
+      "id": "wuwa:3.8:aa700181f65feac6",
+      "kind": "banner",
+      "start": "2026-11-12T11:00:00+08:00",
+      "end": "2026-12-03T09:59:00+08:00",
+      "source": "https://mc.kurogames.com/main/news/detail/5748",
+      "origin": "notes",
+      "image": "https://media-cdn-mingchao.kurogame.com/akiwebsite/website2.0/images/1794153600000/nsdxxhthbksko6wzfo-1794208731477.png",
+      "digest": "395b3797ad4f65558181041228c41d0317e37d439363b70cbe3ab32b8581097f",
+      "artSource": "https://mc.kurogames.com/main/news/detail/5748",
+      "title": "安魂",
+      "weapons": [
+        "安魂"
+      ],
+      "box": [
+        83,
+        4793,
+        997,
+        5276
+      ],
+      "update": true,
+      "pool": "武器唤取",
+      "summary": "「安魂」武器唤取期间，安魂的获取概率提升。"
+    },
+    {
+      "game": "wuwa",
+      "version": "3.8",
+      "id": "wuwa:3.8:b0ef7332b591c7ad",
+      "kind": "banner",
+      "start": "2026-11-12T11:00:00+08:00",
+      "end": "2026-12-03T09:59:00+08:00",
+      "source": "https://mc.kurogames.com/main/news/detail/5748",
+      "origin": "notes",
+      "image": "https://media-cdn-mingchao.kurogame.com/akiwebsite/website2.0/images/1794153600000/nsdxxhthbksko6wzfo-1794208731477.png",
+      "digest": "395b3797ad4f65558181041228c41d0317e37d439363b70cbe3ab32b8581097f",
+      "artSource": "https://mc.kurogames.com/main/news/detail/5748",
+      "title": "昭日译注",
+      "weapons": [
+        "昭日译注"
+      ],
+      "box": [
+        83,
+        5958,
+        997,
+        6441
+      ],
+      "update": true,
+      "pool": "武器唤取",
+      "summary": "「昭日译注」武器唤取期间，昭日译注的获取概率提升。"
+    },
+    {
+      "game": "wuwa",
+      "version": "3.8",
+      "id": "wuwa:3.8:b8a2b8f4055f6a59",
+      "kind": "banner",
+      "start": "2026-11-12T11:00:00+08:00",
+      "end": "2026-12-03T09:59:00+08:00",
+      "source": "https://mc.kurogames.com/main/news/detail/5748",
+      "origin": "notes",
+      "image": "https://media-cdn-mingchao.kurogame.com/akiwebsite/website2.0/images/1794153600000/nsdxxhthbksko6wzfo-1794208731477.png",
+      "digest": "395b3797ad4f65558181041228c41d0317e37d439363b70cbe3ab32b8581097f",
+      "artSource": "https://mc.kurogames.com/main/news/detail/5748",
+      "title": "盛放于昨日梦土的花朵",
+      "characters": [
+        "莉莉"
+      ],
+      "box": [
+        83,
+        1298,
+        997,
+        1781
+      ],
+      "update": true,
+      "pool": "角色唤取",
+      "summary": "「盛放于昨日梦土的花朵」角色唤取期间，莉莉的获取概率提升。"
+    },
+    {
+      "game": "wuwa",
+      "version": "3.8",
+      "id": "wuwa:3.8:d8b87e73fcb3c041",
+      "kind": "banner",
+      "start": "2026-11-12T11:00:00+08:00",
+      "end": "2026-12-21T11:59:00+08:00",
+      "source": "https://mc.kurogames.com/main/news/detail/5748",
+      "origin": "notes",
+      "image": "https://media-cdn-mingchao.kurogame.com/akiwebsite/website2.0/images/1794153600000/nsdxxhthbksko6wzfo-1794208731477.png",
+      "digest": "395b3797ad4f65558181041228c41d0317e37d439363b70cbe3ab32b8581097f",
+      "artSource": "https://mc.kurogames.com/main/news/detail/5748",
+      "title": "回响铸忆Ⅱ",
+      "pool": "武器忆旅唤取",
+      "box": [
+        83,
+        16892,
+        997,
+        17374
+      ],
+      "update": true,
+      "summary": "3.8 版本武器忆旅唤取，可选范围见官方版本资讯。"
     },
     {
       "id": "wuwa:3.8:84e7c665fd366c82",
+      "version": "3.8",
       "game": "wuwa",
       "title": "拉海洛方块・逆转",
       "kind": "event",
       "start": "2026-11-19T04:00:00+08:00",
       "end": "2026-12-03T03:59:00+08:00",
       "source": "https://mc.kurogames.com/main/news/detail/5779",
-      "summary": "“拉海洛方块”迎来了重大更新——玩家们千呼万唤的旋转功能终于到来！与此同时，似乎还有其他新玩法暗藏在这次更新中……"
+      "summary": "“拉海洛方块”迎来了重大更新——玩家们千呼万唤的旋转功能终于到来！与此同时，似乎还有其他新玩法暗藏在这次更新中……",
+      "image": "https://media-cdn-mingchao.kurogame.com/akiwebsite/website2.0/images/1794153600000/yvansvpmwbr0xav8ks-1794208710512.png",
+      "digest": "75f4d4b00c4a63ab6369c7dd63aff42726660a3515cacf8bfc0024deb691b11d",
+      "artSource": "https://mc.kurogames.com/main/news/detail/5748",
+      "box": [
+        83,
+        7277,
+        997,
+        7760
+      ]
     },
     {
       "id": "genshin:167426",
@@ -62,7 +329,49 @@
       "end": "2026-12-15T14:59:00+08:00",
       "source": "https://ys.mihoyo.com/main/news/detail/167426",
       "summary": "限定5星角色「驹隙隐泉·兹白(岩)」「博闻异旅·莉奈娅(岩)」，限定5星武器「朏魄含光」「霜结的誓金枝」等的祈愿获取概率将大幅提升。",
-      "image": "https://fastcdn.mihoyo.com/content-v2/hk4e/167426/a37d21b35270b52fd86ebb0c843f82f8_5559481488357977817.jpg"
+      "image": "https://fastcdn.mihoyo.com/content-v2/hk4e/167426/a37d21b35270b52fd86ebb0c843f82f8_5559481488357977817.jpg",
+      "pool": "角色祈愿",
+      "characters": [
+        "兹白",
+        "莉奈娅"
+      ]
+    },
+    {
+      "id": "genshin:167426:weapons",
+      "game": "genshin",
+      "title": "7.2版本活动祈愿预告第二期",
+      "kind": "banner",
+      "start": "2026-11-24T18:00:00+08:00",
+      "end": "2026-12-15T14:59:00+08:00",
+      "source": "https://ys.mihoyo.com/main/news/detail/167426",
+      "summary": "限定5星角色「驹隙隐泉·兹白(岩)」「博闻异旅·莉奈娅(岩)」，限定5星武器「朏魄含光」「霜结的誓金枝」等的祈愿获取概率将大幅提升。",
+      "image": "https://fastcdn.mihoyo.com/content-v2/hk4e/167426/a37d21b35270b52fd86ebb0c843f82f8_5559481488357977817.jpg",
+      "pool": "武器祈愿",
+      "weapons": [
+        "朏魄含光",
+        "霜结的誓金枝"
+      ]
+    },
+    {
+      "game": "wuwa",
+      "version": "3.8",
+      "id": "wuwa:3.8:7570d6adf0c17da9",
+      "kind": "event",
+      "start": "2026-11-26T04:00:00+08:00",
+      "end": "2026-12-03T03:59:00+08:00",
+      "source": "https://mc.kurogames.com/main/news/detail/5748",
+      "origin": "notes",
+      "image": "https://media-cdn-mingchao.kurogame.com/akiwebsite/website2.0/images/1794153600000/yvansvpmwbr0xav8ks-1794208710512.png",
+      "digest": "75f4d4b00c4a63ab6369c7dd63aff42726660a3515cacf8bfc0024deb691b11d",
+      "artSource": "https://mc.kurogames.com/main/news/detail/5748",
+      "title": "回音盈域",
+      "summary": "完成模拟领域或凝素领域挑战，消耗结晶波片可获得双倍奖励。",
+      "box": [
+        83,
+        11969,
+        997,
+        12251
+      ]
     },
     {
       "id": "genshin:167448",
@@ -76,24 +385,194 @@
       "image": "https://fastcdn.mihoyo.com/content-v2/hk4e/167448/79ce6a5c40de9b54ee309cbff4029f21_5144210315865521279.png"
     },
     {
+      "game": "wuwa",
+      "version": "3.8",
+      "id": "wuwa:3.8:1c8172b828308e1d",
+      "kind": "banner",
+      "start": "2026-12-03T10:00:00+08:00",
+      "end": "2026-12-21T11:59:00+08:00",
+      "source": "https://mc.kurogames.com/main/news/detail/5748",
+      "origin": "notes",
+      "image": "https://media-cdn-mingchao.kurogame.com/akiwebsite/website2.0/images/1794153600000/nsdxxhthbksko6wzfo-1794208731477.png",
+      "digest": "395b3797ad4f65558181041228c41d0317e37d439363b70cbe3ab32b8581097f",
+      "artSource": "https://mc.kurogames.com/main/news/detail/5748",
+      "title": "牵翎祈万声",
+      "characters": [
+        "秧秧·玄翎"
+      ],
+      "box": [
+        83,
+        8504,
+        997,
+        8987
+      ],
+      "pool": "角色唤取",
+      "summary": "「牵翎祈万声」角色唤取期间，秧秧·玄翎的获取概率提升。"
+    },
+    {
       "id": "wuwa:3.8:515e2fe17f0edec6",
+      "version": "3.8",
       "game": "wuwa",
       "title": "呜呜企划・整备",
       "kind": "event",
       "start": "2026-12-03T10:00:00+08:00",
       "end": "2026-12-17T03:59:00+08:00",
       "source": "https://mc.kurogames.com/main/news/detail/5779",
-      "summary": "活动期间，完成每日任务即可获得呜呜物流的谢礼——「呜呜邮币」。「呜呜邮币」可用于兑换呜呜物流回赠的「助呜为乐」特别邮递。"
+      "summary": "活动期间，完成每日任务即可获得呜呜物流的谢礼——「呜呜邮币」。「呜呜邮币」可用于兑换呜呜物流回赠的「助呜为乐」特别邮递。",
+      "image": "https://media-cdn-mingchao.kurogame.com/akiwebsite/website2.0/images/1794153600000/yvansvpmwbr0xav8ks-1794208710512.png",
+      "digest": "75f4d4b00c4a63ab6369c7dd63aff42726660a3515cacf8bfc0024deb691b11d",
+      "artSource": "https://mc.kurogames.com/main/news/detail/5748",
+      "box": [
+        83,
+        8884,
+        997,
+        9367
+      ]
+    },
+    {
+      "game": "wuwa",
+      "version": "3.8",
+      "id": "wuwa:3.8:9f61cd50cc293fa5",
+      "kind": "banner",
+      "start": "2026-12-03T10:00:00+08:00",
+      "end": "2026-12-21T11:59:00+08:00",
+      "source": "https://mc.kurogames.com/main/news/detail/5748",
+      "origin": "notes",
+      "image": "https://media-cdn-mingchao.kurogame.com/akiwebsite/website2.0/images/1794153600000/nsdxxhthbksko6wzfo-1794208731477.png",
+      "digest": "395b3797ad4f65558181041228c41d0317e37d439363b70cbe3ab32b8581097f",
+      "artSource": "https://mc.kurogames.com/main/news/detail/5748",
+      "title": "灼霜",
+      "weapons": [
+        "灼霜"
+      ],
+      "box": [
+        83,
+        14269,
+        997,
+        14752
+      ],
+      "pool": "武器唤取",
+      "summary": "「灼霜」武器唤取期间，灼霜的获取概率提升。"
+    },
+    {
+      "game": "wuwa",
+      "version": "3.8",
+      "id": "wuwa:3.8:b6ccf011b2d777ab",
+      "kind": "banner",
+      "start": "2026-12-03T10:00:00+08:00",
+      "end": "2026-12-21T11:59:00+08:00",
+      "source": "https://mc.kurogames.com/main/news/detail/5748",
+      "origin": "notes",
+      "image": "https://media-cdn-mingchao.kurogame.com/akiwebsite/website2.0/images/1794153600000/nsdxxhthbksko6wzfo-1794208731477.png",
+      "digest": "395b3797ad4f65558181041228c41d0317e37d439363b70cbe3ab32b8581097f",
+      "artSource": "https://mc.kurogames.com/main/news/detail/5748",
+      "title": "雪色所映千般未来",
+      "characters": [
+        "绯雪"
+      ],
+      "box": [
+        83,
+        10844,
+        997,
+        11327
+      ],
+      "pool": "角色唤取",
+      "summary": "「雪色所映千般未来」角色唤取期间，绯雪的获取概率提升。"
+    },
+    {
+      "game": "wuwa",
+      "version": "3.8",
+      "id": "wuwa:3.8:c48fa98933273465",
+      "kind": "banner",
+      "start": "2026-12-03T10:00:00+08:00",
+      "end": "2026-12-21T11:59:00+08:00",
+      "source": "https://mc.kurogames.com/main/news/detail/5748",
+      "origin": "notes",
+      "image": "https://media-cdn-mingchao.kurogame.com/akiwebsite/website2.0/images/1794153600000/nsdxxhthbksko6wzfo-1794208731477.png",
+      "digest": "395b3797ad4f65558181041228c41d0317e37d439363b70cbe3ab32b8581097f",
+      "artSource": "https://mc.kurogames.com/main/news/detail/5748",
+      "title": "天之苍苍",
+      "weapons": [
+        "天之苍苍"
+      ],
+      "box": [
+        83,
+        11983,
+        997,
+        12466
+      ],
+      "pool": "武器唤取",
+      "summary": "「天之苍苍」武器唤取期间，天之苍苍的获取概率提升。"
+    },
+    {
+      "game": "wuwa",
+      "version": "3.8",
+      "id": "wuwa:3.8:da8b50cd655dc394",
+      "kind": "banner",
+      "start": "2026-12-03T10:00:00+08:00",
+      "end": "2026-12-21T11:59:00+08:00",
+      "source": "https://mc.kurogames.com/main/news/detail/5748",
+      "origin": "notes",
+      "image": "https://media-cdn-mingchao.kurogame.com/akiwebsite/website2.0/images/1794153600000/nsdxxhthbksko6wzfo-1794208731477.png",
+      "digest": "395b3797ad4f65558181041228c41d0317e37d439363b70cbe3ab32b8581097f",
+      "artSource": "https://mc.kurogames.com/main/news/detail/5748",
+      "title": "斟雨祝荷风",
+      "characters": [
+        "穗穗"
+      ],
+      "box": [
+        83,
+        9674,
+        997,
+        10157
+      ],
+      "pool": "角色唤取",
+      "summary": "「斟雨祝荷风」角色唤取期间，穗穗的获取概率提升。"
     },
     {
       "id": "wuwa:3.8:dfdcf458935ac1f2",
+      "version": "3.8",
       "game": "wuwa",
       "title": "梦野寻奇",
       "kind": "event",
       "start": "2026-12-03T10:00:00+08:00",
       "end": "2026-12-21T03:59:00+08:00",
       "source": "https://mc.kurogames.com/main/news/detail/5779",
-      "summary": "一扇新出现的门扉通向了心之集域一处不为人知的区域，白色守门人希望你探索这处被它称为“荒寂梦野”的区域，并找到门扉出现的原因。"
+      "summary": "一扇新出现的门扉通向了心之集域一处不为人知的区域，白色守门人希望你探索这处被它称为“荒寂梦野”的区域，并找到门扉出现的原因。",
+      "image": "https://media-cdn-mingchao.kurogame.com/akiwebsite/website2.0/images/1794153600000/yvansvpmwbr0xav8ks-1794208710512.png",
+      "digest": "75f4d4b00c4a63ab6369c7dd63aff42726660a3515cacf8bfc0024deb691b11d",
+      "artSource": "https://mc.kurogames.com/main/news/detail/5748",
+      "box": [
+        83,
+        10316,
+        997,
+        10799
+      ]
+    },
+    {
+      "game": "wuwa",
+      "version": "3.8",
+      "id": "wuwa:3.8:e1b556d268bbdc5f",
+      "kind": "banner",
+      "start": "2026-12-03T10:00:00+08:00",
+      "end": "2026-12-21T11:59:00+08:00",
+      "source": "https://mc.kurogames.com/main/news/detail/5748",
+      "origin": "notes",
+      "image": "https://media-cdn-mingchao.kurogame.com/akiwebsite/website2.0/images/1794153600000/nsdxxhthbksko6wzfo-1794208731477.png",
+      "digest": "395b3797ad4f65558181041228c41d0317e37d439363b70cbe3ab32b8581097f",
+      "artSource": "https://mc.kurogames.com/main/news/detail/5748",
+      "title": "栖霞饮露",
+      "weapons": [
+        "栖霞饮露"
+      ],
+      "box": [
+        83,
+        13148,
+        997,
+        13631
+      ],
+      "pool": "武器唤取",
+      "summary": "「栖霞饮露」武器唤取期间，栖霞饮露的获取概率提升。"
     },
     {
       "id": "genshin:167667",
@@ -108,13 +587,44 @@
     },
     {
       "id": "wuwa:3.8:7ac6932320ec67fd",
+      "version": "3.8",
       "game": "wuwa",
       "title": "风之所向",
       "kind": "gift",
       "start": "2026-12-07T04:00:00+08:00",
       "end": "2026-12-21T03:59:00+08:00",
       "source": "https://mc.kurogames.com/main/news/detail/5779",
-      "summary": "活动开启期间，每日登录游戏，即可前往活动界面领取对应天数的签到奖励。"
+      "summary": "活动开启期间，每日登录游戏，即可前往活动界面领取对应天数的签到奖励。",
+      "image": "https://media-cdn-mingchao.kurogame.com/akiwebsite/website2.0/images/1794153600000/yvansvpmwbr0xav8ks-1794208710512.png",
+      "digest": "75f4d4b00c4a63ab6369c7dd63aff42726660a3515cacf8bfc0024deb691b11d",
+      "artSource": "https://mc.kurogames.com/main/news/detail/5748",
+      "box": [
+        83,
+        4525,
+        997,
+        5008
+      ]
+    },
+    {
+      "game": "wuwa",
+      "version": "3.8",
+      "id": "wuwa:3.8:0320042dcb3890dc",
+      "kind": "event",
+      "start": "2026-12-14T04:00:00+08:00",
+      "end": "2026-12-21T03:59:00+08:00",
+      "source": "https://mc.kurogames.com/main/news/detail/5748",
+      "origin": "notes",
+      "image": "https://media-cdn-mingchao.kurogame.com/akiwebsite/website2.0/images/1794153600000/yvansvpmwbr0xav8ks-1794208710512.png",
+      "digest": "75f4d4b00c4a63ab6369c7dd63aff42726660a3515cacf8bfc0024deb691b11d",
+      "artSource": "https://mc.kurogames.com/main/news/detail/5748",
+      "title": "声弦涤荡",
+      "summary": "完成无音清剿挑战，消耗结晶波片可获得双倍奖励。",
+      "box": [
+        83,
+        12738,
+        997,
+        13020
+      ]
     },
     {
       "id": "genshin:168337",
@@ -138,7 +648,29 @@
       "source": "https://ys.mihoyo.com/main/news/detail/168365",
       "summary": "限定5星角色「霜冕昭苏·安娜丝塔夏(冰)」「冬宫侍影·达妮卡(雷)」，限定5星武器「银昼」「春潮」等的祈愿获取概率将大幅提升！",
       "image": "https://fastcdn.mihoyo.com/content-v2/hk4e/168365/277286e4015a4fc1b18ed2c9e0c88e0a_5751553364778393901.png",
-      "update": true
+      "update": true,
+      "pool": "角色祈愿",
+      "characters": [
+        "安娜丝塔夏",
+        "达妮卡"
+      ]
+    },
+    {
+      "id": "genshin:168365:weapons",
+      "game": "genshin",
+      "title": "7.3版本活动祈愿预告第一期",
+      "kind": "banner",
+      "start": "2026-12-16T11:00:00+08:00",
+      "end": "2027-01-05T17:59:00+08:00",
+      "source": "https://ys.mihoyo.com/main/news/detail/168365",
+      "summary": "限定5星角色「霜冕昭苏·安娜丝塔夏(冰)」「冬宫侍影·达妮卡(雷)」，限定5星武器「银昼」「春潮」等的祈愿获取概率将大幅提升！",
+      "image": "https://fastcdn.mihoyo.com/content-v2/hk4e/168365/277286e4015a4fc1b18ed2c9e0c88e0a_5751553364778393901.png",
+      "update": true,
+      "pool": "武器祈愿",
+      "weapons": [
+        "银昼",
+        "春潮"
+      ]
     },
     {
       "id": "genshin:168377",
@@ -153,13 +685,15 @@
     },
     {
       "id": "wuwa:4.0:update",
+      "version": "4.0",
       "game": "wuwa",
       "title": "4.0版本更新维护",
       "kind": "update",
       "start": "2026-12-22T04:00:00+08:00",
       "end": "2026-12-22T11:00:00+08:00",
       "source": "https://mc.kurogames.com/main/news/detail/5929",
-      "summary": "版本更新维护期间无法登录游戏，实际结束时间以官方通知为准。"
+      "summary": "版本更新维护期间无法登录游戏，实际结束时间以官方通知为准。",
+      "image": "https://media-cdn-mingchao.kurogame.com/akiwebsite/website2.0/images/1797177600000/80u20ydust00cjai63-1797246362263.jpg"
     }
   ]
 }

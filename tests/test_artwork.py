@@ -110,6 +110,16 @@ class ArtworkTests(unittest.TestCase):
                 artwork.process(encoded(Image.new("RGB", (100, 50))), self.output, point)
         self.assertFalse(self.output.exists())
 
+    def test_poster_regions_are_bounded(self):
+        sheet = Image.new("RGB", (20, 200), "blue")
+        sheet.paste("red", (0, 100, 20, 200))
+        red = artwork.region(sheet, [0, 100, 20, 200])
+        self.assertEqual(red.size, (20, 100))
+        self.assertEqual(artwork.render(red, self.output)["accent"], "#ff0000")
+        for box in ([-1, 0, 20, 50], [10, 0, 9, 50], [0, 0, 20, 201]):
+            with self.assertRaises(ValueError):
+                artwork.region(sheet, box)
+
     def test_cli_prints_json(self):
         source = self.output.parent / "test.webp"
         source.write_bytes(encoded(Image.new("RGB", (80, 100)), "WEBP"))

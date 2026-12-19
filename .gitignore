@@ -8,3 +8,5 @@ tideform/
 calendar/art/
 calendar/.cache/
 calendar/.built-events.json
+calendar/.checks.json
+calendar/.screenshots/
