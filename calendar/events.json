@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-19T15:53:50+08:00",
+  "updated": "2026-12-22T16:08:23+08:00",
   "status": {
     "wuwa": {
       "ok": true,
-      "count": 8
+      "count": 14
     },
     "genshin": {
       "ok": true,
@@ -158,8 +158,70 @@
       "kind": "update",
       "start": "2026-12-22T04:00:00+08:00",
       "end": "2026-12-22T11:00:00+08:00",
-      "source": "https://mc.kurogames.com/main/news/detail/5929",
+      "source": "https://mc.kurogames.com/main/news/detail/6045",
       "summary": "版本更新维护期间无法登录游戏，实际结束时间以官方通知为准。"
+    },
+    {
+      "id": "wuwa:4.0:3dd8b7d39eda6791",
+      "game": "wuwa",
+      "title": "方块对决・命运博弈",
+      "kind": "event",
+      "start": "2026-12-22T11:00:00+08:00",
+      "end": "2027-02-01T11:59:00+08:00",
+      "source": "https://mc.kurogames.com/main/news/detail/6045",
+      "summary": "在布法罗山脉附近，流行着一种名为《方块对决：命运博弈》的游戏。传言声称，这个游戏似乎和旧伊甸的某个计划有关……",
+      "update": true
+    },
+    {
+      "id": "wuwa:4.0:9893938cd93d220f",
+      "game": "wuwa",
+      "title": "旷野赠礼",
+      "kind": "gift",
+      "start": "2026-12-22T11:00:00+08:00",
+      "end": "2027-02-01T03:59:00+08:00",
+      "source": "https://mc.kurogames.com/main/news/detail/6045",
+      "summary": "活动开启期间，每日登录游戏，即可前往活动界面领取对应天数的签到奖励。",
+      "update": true
+    },
+    {
+      "id": "wuwa:4.0:e894c25cf5346b89",
+      "game": "wuwa",
+      "title": "昔影寻踪",
+      "kind": "event",
+      "start": "2026-12-31T04:00:00+08:00",
+      "end": "2027-01-14T03:59:00+08:00",
+      "source": "https://mc.kurogames.com/main/news/detail/6045",
+      "summary": "新联邦是什么模样？简单的描述不足以定义它。请你带上那些过去的相片，寻找它记录的风景，并用自己的双脚丈量新联邦，用自己的眼睛记住新联邦的模样。"
+    },
+    {
+      "id": "wuwa:4.0:131213b66302415b",
+      "game": "wuwa",
+      "title": "壳中之梦",
+      "kind": "gift",
+      "start": "2027-01-14T10:00:00+08:00",
+      "end": "2027-02-01T03:59:00+08:00",
+      "source": "https://mc.kurogames.com/main/news/detail/6045",
+      "summary": "活动开启期间，每日登录游戏，即可前往活动界面领取对应天数的签到奖励。"
+    },
+    {
+      "id": "wuwa:4.0:152d849356c8d1ee",
+      "game": "wuwa",
+      "title": "战域交锋",
+      "kind": "event",
+      "start": "2027-01-14T10:00:00+08:00",
+      "end": "2027-02-01T03:59:00+08:00",
+      "source": "https://mc.kurogames.com/main/news/detail/6045",
+      "summary": "协同作战，连结共鸣。隧铠战斗考核，正式开始！"
+    },
+    {
+      "id": "wuwa:4.0:91f9a118f7bb40a3",
+      "game": "wuwa",
+      "title": "踏潮探历・布法罗山脉",
+      "kind": "event",
+      "start": "2027-01-21T04:00:00+08:00",
+      "end": "2027-02-01T03:59:00+08:00",
+      "source": "https://mc.kurogames.com/main/news/detail/6045",
+      "summary": "活动期间，每天通过完成活动目标，可获得一定数目的【探历札记】。每次消耗一枚【探历札记】，可在活动中随机获赠一份补给奖励。"
     }
   ]
 }
