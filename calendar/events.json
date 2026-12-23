@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T16:08:23+08:00",
+  "updated": "2026-12-23T16:01:37+08:00",
   "status": {
     "wuwa": {
       "ok": true,
@@ -7,7 +7,7 @@
     },
     "genshin": {
       "ok": true,
-      "count": 6
+      "count": 5
     }
   },
   "events": [
@@ -52,17 +52,6 @@
       "end": "2026-12-03T03:59:00+08:00",
       "source": "https://mc.kurogames.com/main/news/detail/5779",
       "summary": "“拉海洛方块”迎来了重大更新——玩家们千呼万唤的旋转功能终于到来！与此同时，似乎还有其他新玩法暗藏在这次更新中……"
-    },
-    {
-      "id": "genshin:167426",
-      "game": "genshin",
-      "title": "7.2版本活动祈愿预告第二期",
-      "kind": "banner",
-      "start": "2026-11-24T18:00:00+08:00",
-      "end": "2026-12-15T14:59:00+08:00",
-      "source": "https://ys.mihoyo.com/main/news/detail/167426",
-      "summary": "限定5星角色「驹隙隐泉·兹白(岩)」「博闻异旅·莉奈娅(岩)」，限定5星武器「朏魄含光」「霜结的誓金枝」等的祈愿获取概率将大幅提升。",
-      "image": "https://fastcdn.mihoyo.com/content-v2/hk4e/167426/a37d21b35270b52fd86ebb0c843f82f8_5559481488357977817.jpg"
     },
     {
       "id": "genshin:167448",
