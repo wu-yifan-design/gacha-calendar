@@ -1,14 +1,13 @@
 {
-  "updated": "2026-12-25T16:30:04+08:00",
+  "updated": "2026-12-26T15:56:58+08:00",
   "status": {
     "wuwa": {
       "ok": true,
       "count": 14
     },
     "genshin": {
-      "ok": false,
-      "error": "<urlopen error timed out>",
-      "kept": 5
+      "ok": true,
+      "count": 5
     }
   },
   "events": [
